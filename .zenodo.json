@@ -1,0 +1,27 @@
+{
+  "title": "Local height probabilities and Gibbs measures for the ABF model in regime III",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "description": "For the Andrews–Baxter–Forrester restricted solid-on-solid model in regime III, we study square boxes with an alternating pair of adjacent boundary heights. For every integer r ≥ 6, 0 < p < 1 and 0 < u < π/r, fixed windows at positive fractional distance from the boundary converge exponentially in total variation. We identify the one-site marginal with the classical local height series and give separate error bounds for the box size and the path truncation. The 2(r − 2) limits are extremal Gibbs measures and their convex hull exhausts the periodic laws. A separate annulus argument gives both diagonal periods for every extremal law. The proof uses a reflected double row to estimate the overlap of a prescribed row with the leading periodic subspace. A square contraction identifies the multiplicities of the singular values at a cut.",
+  "keywords": [
+    "Andrews–Baxter–Forrester model",
+    "restricted solid-on-solid models",
+    "local height probabilities",
+    "DLR measures",
+    "corner transfer matrices"
+  ]
+}

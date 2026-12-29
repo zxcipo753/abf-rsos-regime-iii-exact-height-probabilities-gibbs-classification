@@ -1,0 +1,2292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[width=6.22in,height=9.35in,headheight=14pt,footskip=29pt]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Local height probabilities and Gibbs measures for the ABF model in regime III},
+ pdfauthor={Peiwei Wu, Qian Peng},pdfsubject={Mathematical physics}}
+\setlist[enumerate]{leftmargin=2em,label=\textup{(\roman*)},itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\allowdisplaybreaks[1]
+\newtheorem*{thma}{Theorem A}
+\newtheorem*{thmb}{Theorem B}
+\newtheorem*{thmc}{Theorem C}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Strip}{\mathcal S}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\title{Local height probabilities and Gibbs measures\\
+for the ABF model in regime III}
+\author{Peiwei Wu
+\and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the Andrews--Baxter--Forrester restricted solid-on-solid model in regime III,
+we study square boxes with an alternating pair of adjacent boundary heights.
+For every integer \(r\ge6\), \(0<p<1\) and \(0<u<\pi/r\), fixed windows at positive
+fractional distance from the boundary converge exponentially in total variation.
+We identify the one-site marginal with the classical local height series and give
+separate error bounds for the box size and the path truncation. The \(2(r-2)\)
+limits are extremal Gibbs measures and their convex hull exhausts the periodic
+laws. A separate annulus argument gives both diagonal periods for every
+extremal law. The proof uses a reflected double row to estimate the overlap
+of a prescribed row with the leading periodic subspace. A square contraction
+identifies the multiplicities of the singular values at a cut.
+\end{abstract}
+
+\section*{The boundary problem}
+
+A finite square and a finite path enter the corner-transfer calculation of
+local height probabilities in different ways. In the square, fixing the
+perimeter selects a phase. In the path sum, fixing the last two heights
+specifies an alternating tail. The question is how to pass from the first
+boundary condition to the second while retaining the identity of the phase.
+
+Andrews, Baxter and Forrester~\cite{ABF} introduced the face model and
+obtained the order parameters. Warnaar~\cite[Sec.~2, after (2.9)]{W1}
+distinguishes the lattice size in (2.5) from the cutoff in (2.6).
+His polynomial identities~\cite{W2} concern the one-dimensional configuration
+sums. Lukyanov and Pugai~\cite[Sec.~2]{LP} use a thermodynamic corner
+Hamiltonian and the persistence of its discrete levels in their treatment
+of multipoint probabilities. Foda~\cite[Secs.~3--5]{Foda} reviews the
+corner argument on the plane. We derive the series from a cut of a periodic
+row and then estimate the effect of prescribing all four sides of a square.
+
+\paragraph{Weights and specification.}
+Fix an integer \(r\ge6\) and put
+\[
+ \lambda=\pi/r,\qquad 0<t=u/\lambda<1,\qquad 0<p=e^{-\epsilon}<1,\qquad
+ L=\frac{r\epsilon}{2\pi},\qquad x=e^{-2\pi/L}.
+\]
+Thus \(x=\exp(-4\pi^2/(r\epsilon))\), the square of the parameter denoted
+by \(x\) in Lukyanov and Pugai~\cite[Eq.~(1.14)]{LP}. We use the squared
+theta nome in the product
+\[
+ [v]=\sin v\prod_{j\ge1}(1-2p^j\cos(2v)+p^{2j}),\qquad
+ s(z)=\frac{[\lambda z]}{[\lambda]},\qquad S_h=s(h).
+\]
+A legal configuration on \(\ZZ^2\) takes heights in
+\(\{1,\ldots,r-1\}\) and has differences of absolute value one on every
+nearest-neighbor edge. We write \(a\sim b\) for \(|a-b|=1\) in this alphabet.
+The face arguments are in the order NW, NE, SW, SE. For \(e=\pm1\) the
+weights of the legal faces are
+\[
+ \begin{aligned}
+ W_t(h+e,h,h,h-e)&=s(1-t),\\
+ W_t(h,h+e,h-e,h)&=s(t)\sqrt{S_{h-1}S_{h+1}}/S_h,\\
+ W_t(h,h+e,h+e,h)&=s(h+et)/S_h .
+ \end{aligned}
+\]
+All other weights vanish. A Dobrushin--Lanford--Ruelle (DLR) law is a
+probability measure on legal configurations whose conditional weights in
+each finite set, given its exterior, are proportional to the product over
+all faces meeting that set. A law is periodic if it is invariant under a
+finite-index sublattice of translations.
+
+Let \(\cG\) consist of the \(2(r-2)\) backgrounds \(g\) that take a height
+\(b\) on even sites and \(c\sim b\) on odd sites, where parity is that of
+the coordinate sum. The square \(\Lambda_n=\{0,\ldots,n\}^2\) has \(n^2\)
+faces. Write \(\mathbb P_{n,g}\) for its law with perimeter \(g\).
+The \((n-1)^2\) free sites are weighted using the entire belt of faces
+touching the perimeter.
+
+\paragraph{Configuration sums.}
+Use the functions
+\[
+ E(z,q)=\prod_{j\ge1}(1-q^{j-1}z)(1-q^j/z)(1-q^j),\qquad E_a=E(x^a,x^r).
+\]
+For even \(m\ge0\) set
+\[
+ X_m(a,b,c;x^2)=
+ \sum_{\substack{h_0=a,\,h_m=b,\,h_{m+1}=c\\ h_i\sim h_{i+1}}}
+ x^{\sum_{j=1}^m j\ind_{\{h_{j-1}\ne h_{j+1}\}}},
+ \qquad X=\lim_{\substack{m\to\infty\\2\mid m}}X_m .
+\]
+The even cutoff forces \(a\equiv b\pmod 2\). Alternating extension embeds
+each path in the next sum with unchanged weight. The summability estimate
+in Section~\ref{sec:4} gives finiteness. Write \(q_m^{b,c}\) and \(q^{b,c}\)
+for the probability vectors proportional to \(E_a X_m(a,b,c;x^2)\) and
+\(E_a X(a,b,c;x^2)\), respectively.
+
+\begin{thma}[Alternating boundaries]
+For every \(g\in\cG\) there is a DLR law \(\mu_g\) invariant under both
+diagonal translations. Fix a finite window \(B\) and \(\delta>0\). If
+\(B+y\subset\Lambda_n\) is at distance at least \(\delta n\) from every
+side, then
+\[
+ \big\|\mathbb P_{n,g}|_{B+y}-\mu_g|_{B+y}\big\|_{\TV}\le C e^{-\gamma n}.
+\]
+In particular this holds for fixed central windows. At a site \(v\) with
+\(g(v)=b\) and neighboring background height \(c\),
+\[
+ \mu_g(h_v=a)=q^{b,c}(a)
+ =\frac{E_a X(a,b,c;x^2)}{\sum_{j=1}^{r-1}E_j X(j,b,c;x^2)}.
+\]
+The order of the two boundary heights reverses on the other sublattice.
+For a site with the stated clearance and any independent even cutoff \(m\),
+\[
+ \big\|\mathcal L_{n,g}(h_v)-q_m^{b,c}\big\|_{\TV}
+ \le C e^{-\gamma n}+
+ \frac{\max_a E_a}{\min_a E_a}\prod_{j\ge1}(1+x^j)\,\frac{x^{m+1}}{1-x}.
+\]
+The constants in the physical error may depend on the model parameters,
+window and clearance, and can be chosen simultaneously for all \(g\).
+\end{thma}
+
+\begin{thmb}[Periodic simplex and extremality]
+The laws \(\mu_g\) are distinct and extremal among all DLR laws.
+Every periodic DLR law is a unique convex combination of these laws.
+\end{thmb}
+
+\begin{thmc}[Arbitrary exteriors]
+Every extremal DLR law is invariant under \((1,1)\) and \((1,-1)\).
+Consequently the entire DLR simplex is the convex hull of the \(2(r-2)\)
+laws in Theorem~B.
+\end{thmc}
+
+Theorems A and B are proved in Sections~\ref{sec:1}--\ref{sec:8}
+independently of Section~\ref{sec:9}. Only Theorem C requires the
+comparison of translated perimeters. No rate uniform as \(p\downarrow0\)
+is asserted.
+
+\paragraph{Why two sizes enter.}
+For \(r=6\), \((b,c)=(1,2)\), \(p=0.011\) and \(t=0.368\), direct contraction
+of a square with \(n=12\) gives probability \(0.895338457\) of central
+height \(1\). The path probabilities at \(m=12\) and \(m=96\) are
+\(0.761880983\) and \(0.761880978\), respectively. The path tail can
+therefore be small while the physical boundary still has a visible effect.
+
+\paragraph{Method.}
+A gap for periodic rows controls absolute errors. The projection of a
+particular alternating row can itself be exponentially small. To estimate
+it we also use the fixed-boundary fusion hierarchy of Behrend, Pearce and
+O'Brien~\cite{BPO}. O'Brien and Pearce~\cite[Secs.~1 and 3]{OP}
+identify the alternating pin at the isotropic point and give the surface
+inversion factor in (3.1). Their discussion of strip zeros of the largest
+eigenvalue invokes numerical studies. Section~\ref{sec:2} treats the full
+spectrum with a common imaginary displacement of the two physical rows.
+
+The second issue is multiplicity. An imaginary period gives a congruence
+for the levels at a cut. Sections~\ref{sec:3} and~\ref{sec:4} test two
+half paths independently to determine the full list. Section~\ref{sec:5}
+identifies which ordered law a prescribed row selects.
+Sections~\ref{sec:6} and~\ref{sec:7} retain all perimeter heights and
+compare four such rows with the actual square. Sections~\ref{sec:8}
+and~\ref{sec:9} pass from perimeter estimates to statements about Gibbs
+measures. The spectral, transport, tiling and annulus arguments develop
+ideas used for hard hexagons in~\cite{PW}. We give the estimates here
+for the path constraint and the reflected transfer, without invoking a
+result about that model.
+
+Throughout, \(C,c>0\) in bounds denote constants which may change from
+line to line. We use Euclidean norms, their induced operator norms, and
+\(\|\cdot\|_1\) for the trace norm of an operator. Total variation is
+one half of the \(\ell^1\) distance of probability vectors.
+
+
+\section{Two unitary sweeps}\label{sec:1}
+
+Write \(E_z=E(x^z,x^r)\) also for complex \(z\), with the real logarithm of \(x\). Put
+\(f(z)=z^2/(2r)-z/2\). We use
+\[
+ s(z)=x^{f(z)-f(1)} E_z/E_1 .
+\]
+Indeed both sides have simple zeros exactly at \(r\ZZ+iL\ZZ\), are antiperiodic under
+\(r\) and have multiplier \(-\exp(\pi L/r-2\pi i z/r)\) under \(iL\). These assertions
+follow by shifting factors of the products. The quotient is constant by double
+periodicity, and its value at 1 is one.
+
+Use \(W_z\) for the weights with argument \(\lambda z\). Normalize them by
+\[
+ G_z(a,b,c,d)=K(z)^{-1}W_z(a,b,c,d)
+        \left(\frac{S_a S_d}{S_b S_c}\right)^{z/2},\qquad
+ K(z)=x^{(z^2-z)/(2r)} k(z),
+\]
+\[
+ \log k(z)=\sum_{j\ge1}
+ \frac{x^j+x^{(r-1)j}}{j(1-x^{rj})}
+ \left(1-\frac{x^{jz}+x^{j(1-z)}}{1+x^j}\right).
+\]
+Positive bases use real logarithms. The series converges on a neighborhood of
+\(\Strip=\{z:0\le\Re z\le1\}\). We have \(K(0)=K(1)=1\), \(K(1-z)=K(z)\), and
+\(|K(iy)|=|s(1+iy)|\) by expanding the product. On a rectangle the gauge telescopes to the
+four corners. The replacement of \(W_t\) by \(G_t\) thus preserves every conditional law
+with a prescribed perimeter. The same conclusion holds for an arbitrary finite free set by
+including it in a rectangle with fixed exterior. A reflection in a coordinate axis sends
+\(G_z\) to \(G_{1-z}\), and transposition in either diagonal preserves it, directly by the
+three face formulas.
+
+Distinguish the local operator \(X_i(z)\), with one spectral argument, from the path sum
+\(X_m(a,b,c;x^2)\). Let \(X_i(z)\) act on an intermediate path height between fixed
+neighbors as \(W_z(a,b,c,d)\) from \(c\) to \(b\). For unequal neighbors it is \(s(1-z)\),
+and for equal neighbors \(a\) its entries are
+\[
+ X_{ee}=s(a+ez)/S_a,\qquad
+ X_{+-}=X_{-+}=s(z)\sqrt{S_{a-1}S_{a+1}}/S_a.
+\]
+Delete illegal indices. Thus \(X_i(0)=I\) and
+\begin{equation}\label{eq:1}
+ X_i(z)X_i(-z)=\rho(z) I,\qquad \rho(z)=s(1-z)s(1+z).
+\end{equation}
+The diagonal equality follows from
+\[
+ s(a+z)s(a-z)-s(z)^2 S_{a-1}S_{a+1}=S_a^2\rho(z).
+\]
+
+The difference is an even theta function of degree two with zeros at \(0,1,-1\). Here and
+below a product of \(d\) factors \(s(z+c)\) has \(d\) zeros counted with multiplicities
+per period cell, of sum \(-\sum c\) modulo periods, and so does every nonzero sum with the
+same multipliers. Integrate the logarithmic derivative and then \(z\) times that
+derivative on the boundary of a translated cell to see both assertions.
+
+At \(z=iy\) the gate from NE to SW with NW and SE fixed is unitary after normalization,
+since the gauge supplies diagonal phases. At \(z=1+iy\) fix NE and SW and use the other
+diagonal. Before division by \(K\), the squared norm factors in the corresponding crossing
+gauges are \(\rho(iy)\) on both sides, including the one-choice cases.
+
+On a rectangle these gates sweep whole paths between opposite corners. At 0 the top and
+right sides go to the left and bottom, with NW and SE fixed. At \(1\) interchange left and
+right. A sweep replaces one corner of the moving path at a time, using the two unchanged
+neighbors as spectators. At the two real endpoints the sweeps are identities after path
+alignment.
+
+Thus the contraction with four separate Euclidean unit side vectors has modulus bounded by
+a constant throughout the strip, by fixing corner values and applying the three-lines
+principle. A fixed number of specified site projections on the moving path also costs only
+a constant. A projector on a whole straight horizontal row is permitted, since the sweep
+can run one row at a time. A rectangle need not be square for this argument. Periodicity
+of absolute entry values follows from
+\begin{equation}\label{eq:2}
+ G_{z+\ii L}(a,b,c,d)=-\frac{P_aP_d}{P_bP_c}G_z(a,b,c,d),\qquad P_a=\ii^a E_a^{\ii L/2}.
+\end{equation}
+In the three cases the extra sign before the \(E\) factors is \(-,-,+\), respectively.
+This follows on substituting the product formula. On an even square the minus signs
+cancel.
+On a horizontal cylinder the four corner phases cancel in pairs. Thus an even periodic row
+is itself periodic in the imaginary direction. In particular the strip maximum principles
+below apply to bounded functions for each finite system.
+
+\section{The two row problems}\label{sec:2}
+
+A periodic row acts from the bottom path \(\beta\) to the top path \(\alpha\). For even
+circumference \(N\) it has entries
+\[
+ V_N(z)_{\alpha,\beta}
+ =\prod_{j=0}^{N-1}G_z(\alpha_j,\alpha_{j+1},\beta_j,\beta_{j+1}),
+ \qquad \alpha_N=\alpha_0,\quad\beta_N=\beta_0.
+\]
+Write \(R=V_N(0)\) for the one-step shift, so \(V_N(1)=R^{-1}\).
+For the open row \(A_N=A_N(b,c;y)\) use the same product at \(z=1/2+iy\), restricting to
+\(\beta_0=\beta_N=b\), \(\alpha_0=\alpha_N=c\), with \(b\sim c\). The Hilbert spaces have
+the legal paths as orthonormal bases.
+
+\begin{proposition}[Periodic and open rows]\label{prop:gap}
+For all sufficiently large even \(N\) the following assertions hold. The threshold and the
+estimates are uniform for \(0<x\le x_0<1\). The substrip in the gap assertion is fixed in
+advance.
+\begin{enumerate}
+
+\item The commuting normal family \(V_N\) has a common band of dimension \(2(r-2)\). On it
+\(V_N(z)=R+O(e^{-cN})\) in the closed strip over one imaginary period. On its orthogonal
+complement the norm is at most \(q<1\) on each closed interior substrip. On the whole
+strip the full norm is at most \(1+C e^{-cN}\).
+\item The largest eigenvalue of \(A_N^* A_N\) is simple and equals
+\(B_{bc}(1+O(e^{-c_0N}))\). All others are at most \(q B_{bc}\). The constant \(B_{bc}>0\)
+is independent of \(y\). These estimates hold for every real \(y\).
+\end{enumerate}
+\end{proposition}
+
+We prove the two assertions together. We first derive a finite recursion for an auxiliary
+stack of rows. Its termination limits the number of functions to control, independently of
+the width. We then use the zeros forced by the columns of the stack to separate the
+spectrum.
+
+\subsection{Local identities and folding}\label{sub:2.1}
+
+We work with ungauged \(W\) and use \(u,v\) as dimensionless spectral variables in the
+local identities. The braid identity is
+\[
+ X_i(u)X_{i+1}(u+v)X_i(v)=X_{i+1}(v)X_i(u+v)X_{i+1}(u).
+\]
+Read factors in time order. Write \(s(c-u)=-s(u-c)\) when collecting shifts. For entry
+\((a,b,c,d)\to(a,e,h,d)\) the difference as a function of \(u\) has degree two and total
+shift \(v+(b^2+h^2-a^2-d^2-4)/4\). This follows because the shift of a face as a function
+of its argument is \((b^2+c^2-a^2-d^2-2)/4\) in NW, NE, SW, SE order. The zeros \(0,-v\)
+follow from~\eqn{1}. The residual shift has modulus less than \(r\). If it is zero, use
+\(v\) instead, with residual shift \((e^2+c^2-a^2-d^2-4)/4\). Indeed, the first residual
+is \((a(b-a)+d(h-d)-1)/2\). Simultaneous vanishing would force the two end heights to
+differ by one. Both steps from the smaller end into the paths would point down and both
+from the larger end would point up, violating adjacency in the initial path. Generic
+parameters suffice by continuation.
+
+Contract a stack of rows horizontally by passing a vertical path from west to east. For
+fixed top and bottom edges, the transition is the product of the faces between successive
+vertical heights. To interchange two consecutive arguments \(u,v\), the braid identity
+gives the following boundary transformation. If \(C(u,v)\) denotes one column with west
+and east indices in that order, the identity reads
+\[
+ C(u,v)X_i(u-v)=X_i(u-v)C(v,u).
+\]
+Acting on the west boundary column vector by \(X_i(u-v)\) and the east by
+\(X_i(v-u)/\rho(u-v)\) gives the same contraction for the swapped stack. This follows by
+sliding the intertwiner through one column at a time using the displayed braid identity,
+then cancelling inverses by~\eqn{1}. The rule holds also with a common offset added to the
+arguments within each column. Taking a horizontal trace gives periodic commutation. With
+zero offsets, transposition of the periodic row gives the row at \(1-z\). In particular
+\(V_N(z)^*=V_N(1-\bar z)\), giving normality and a common orthonormal eigenbasis.
+
+For the second problem fix \(\xi=(c-b)/2\). Use a double row \(D(v)\), top to bottom
+arguments \(1-v+\delta_j,v+\delta_j\) in column \(j\), with both outer paths from \(b\) to
+\(b\). Its left and right middle endpoint weights for \(a=b+e\) are respectively
+\(H_a(1-v),H_a(v)\), where
+\[
+ U_e(v)=s(v+e\xi)s(v-e(b+\xi)),\qquad
+ H_{b+e}(v)=\sqrt{S_{b+e}/S_b}\,U_e(v).
+\]
+These are the diagonal reflection weights of Behrend, Pearce and
+O'Brien~\cite[Eq.~(2.27)]{BPO} in the present normalization. The choice of \(\xi\) is the
+fixed-boundary specialization of~\cite[Sec.~1]{OP}. At \(v=1/2\) only \(c\) survives and
+the product of the two boundary weights is \(S_b S_c\). For \(\delta_j=iy\), the row
+gauges cancel between the two rows (and are one at equal left and right endpoints). The
+row opposite \(A_N\) has argument \(1-\overline{(1/2+iy)}=1/2+iy\) after reflection and
+conjugation. In particular the two physical arguments have the \emph{same} displacement.
+Consequently
+\[
+ D(1/2)=S_b S_c K(1/2+iy)^{2N} A_N^* A_N .
+\]
+
+We give the boundary algebra explicitly. One has
+\begin{equation}\label{eq:3}
+ X(2v-1)H(v)=s(2v)H(1-v)
+\end{equation}
+between neighbors \(b,b\). After removing the square roots, the \(e\) entry reads
+\[
+ s(b+e(2v-1))U_e(v)+s(2v-1)S_{b-e}U_{-e}(v)
+ =S_b s(2v) U_e(1-v).
+\]
+
+As a function of \(\xi\) the difference has degree two with total shift \(b\), vanishes at
+\(\pm v\) by substitution, and hence vanishes identically. Since
+\(s(2v)s(2-2v)=\rho(2v-1)\), the scalar factors from swapping the two rows cancel. This
+proves \(D(v)=D(1-v)\).
+
+Group the two reflected lines of a product of double rows first, retaining their order,
+followed by all direct lines in their order. With two parameters \(u,v\) this gives at the
+right end, before division by the swap scalar, the matrix
+\[
+ M(u,v)_{a,e}=H_a(u) H_e(v) W_{1-u-v}(a,b,d,e),
+\]
+where \(d\) is the join height. At the left use \(M(1-u,1-v)\). Swapping both groups
+preserves the contraction because \(X(u-v)M(u,v)\) is symmetric (the \(X\) has endpoints
+\(b,d\)). For \(d\ne b\) there is at most one entry. For \(d=b\) the identity after
+removing common factors is
+\[
+ \begin{split}
+0={}&s(u+v)\{s(b+u-v)U_+(u)U_-(v)-s(b-u+v)U_-(u)U_+(v)\}\\
+ &+s(u-v)\{s(b-u-v)U_-(u)U_-(v)-s(b+u+v)U_+(u)U_+(v)\}.
+\end{split}
+\]
+In \(v\) it has degree four with total shift zero and zeros \(0,u,-u,r/2\) by oddness and
+antiperiodicity, of nonzero sum modulo periods. Since \(M(v,u)=M(u,v)^T\), the inverse
+factors cancel by~\eqn{1}. This proves commutation.
+
+Transposition of a double row, using crossing on both rows, reverses the offsets, with the
+endpoint gauges telescoping. The equivalent choice \(1-v\) gives the same double row. Thus
+for imaginary offsets \(D(v)^*=D(\bar v)\). All products below can be computed in a common
+orthonormal eigenbasis.
+
+\subsection{A finite continuant}\label{sub:2.2}
+
+We give the cancellation underlying the fixed-boundary hierarchy
+\cite[Eqs.~(3.71)--(3.77)]{BPO} with column offsets. The two passages
+through each column will produce opposite offsets after folding.
+Write \(T\) for the ungauged periodic row or \(D\). Set
+\[
+ F(z)=\prod_j s(z+\delta_j)\quad\text{or}\quad
+ F(z)=\prod_j s(z+\delta_j)s(z-\delta_j)
+\]
+in the periodic and reflected cases, respectively. Take zero offsets in the periodic
+application. Define
+\[
+ d(z)=F(z-1)F(z+1)a(z),\quad a=1\text{ in the periodic case},
+\]
+\[
+ a(z)=\frac{s(2z-2)s(2z+2)}{s(2z-1)s(2z+1)}
+       [U_+(z)U_-(z)]^2 \quad\text{in the reflected case}.
+\]
+Let \(C_q(z)\) be the matching polynomial of a line of \(q\) positions \(z,\ldots,z+q-1\)
+with singleton weight \(T(v)\) and adjacent dimer weight \(-d(v)\) at its left position.
+Put \(C_0=I\). Equivalently, for \(q\ge2\),
+\[
+ C_1(z)=T(z),\qquad
+ C_q(z)=C_{q-1}(z)T(z+q-1)-d(z+q-2)C_{q-2}(z).
+\]
+We claim for \(1\le q\le r-1\) that
+\begin{equation}\label{eq:4}
+ \begin{aligned}
+ C_{r-1}(z)&=0,\\
+ C_q(z)\Big/\prod_{i=0}^{q-2}F(z+i)
+ &\ \text{has only fixed boundary poles of bounded order}.
+ \end{aligned}
+\end{equation}
+Here and below the possible boundary poles have real parts in \(\frac12\ZZ\) and imaginary
+parts in \((L/2)\ZZ\), independent of \(N\).
+
+\paragraph{Cup passage.} A cup inserts two steps \(a,h,a\) with coefficient
+\(\sqrt{S_h/S_a}\) summed over legal \(h\). When passed across a column with arguments
+\(v,v+1\), a cup on the west gives a cup on the east times \(\rho(v)\), with the remaining
+heights identified as for deleting the two steps. Explicitly,
+\[
+ \sum_{h\sim a}\sqrt{S_h/S_a}\, W_v(a,b,h,e)W_{v+1}(h,e,a,d)
+ =\ind_{\{b=d\}}\rho(v)\sqrt{S_e/S_b} .
+\]
+For \(b\ne d\) the two terms cancel. When \(b=d\) and \(e\ne a\), only \(h=b\)
+contributes. The remaining equality is~\eqn{1}. The same calculation at a crossing of
+three steps gives
+\[
+ X_i(v)X_{i+1}(v+1)\,\mathrm{cup}_i
+ =\rho(v)\,\mathrm{cup}_{i+1}
+\]
+in column-vector order, with the untouched step carried along. Reversing the three steps
+gives the reflected rule.
+
+\paragraph{Folding the trace.}
+For a reflected stack group the reflected lines first as above. The resulting west
+boundary is a map from paths on the reflected group to paths on the direct group, and the
+east boundary is the reverse map. The middle height \(d\) is summed. For a fixed join word
+the direct passage runs from a path with endpoints \(d_{\mathrm W},b\) to one with
+endpoints \(d_{\mathrm E},b\), where \(d_{\mathrm W},d_{\mathrm E}\) are the ends of the
+join word. The reflected passage closes the trace as in Figure~\ref{fig:fold}. A cup
+leaves these endpoints unchanged. On the return passage the columns are transposed in the
+horizontal direction. Crossing converts their arguments \(1-v+\delta_j\) to
+\(v-\delta_j\), with a gauge depending only on the two ends of the vertical paths, so
+deletion of a cup leaves this gauge unchanged.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(338,92)
+\thinlines
+\put(80,8){\framebox(178,76){}}
+\put(80,46){\line(1,0){178}}
+\put(155,46){\circle*{2.5}}\put(169,46){\circle*{2.5}}\put(183,46){\circle*{2.5}}
+\put(73,84){\makebox(0,0)[r]{\(b\)}}
+\put(73,46){\makebox(0,0)[r]{\(d_{\mathrm W}\)}}
+\put(73,8){\makebox(0,0)[r]{\(b\)}}
+\put(265,84){\makebox(0,0)[l]{\(b\)}}
+\put(265,46){\makebox(0,0)[l]{\(d_{\mathrm E}\)}}
+\put(265,8){\makebox(0,0)[l]{\(b\)}}
+\put(169,72){\makebox(0,0){\(v_k-\delta_j\)}}
+\put(225,57){\vector(-1,0){112}}
+\put(169,34){\makebox(0,0){\(v_k+\delta_j\)}}
+\put(113,19){\vector(1,0){112}}
+\put(46,67){\vector(0,-1){42}}
+\put(292,25){\vector(0,1){42}}
+\put(39,46){\makebox(0,0)[r]{\small west}}
+\put(299,46){\makebox(0,0)[l]{\small east}}
+\end{picture}
+\caption{The folded trace for a fixed join word. The direct group travels east. After
+crossing, the reflected group returns west. The labels give the arguments for parameter
+\(v_k\) in column \(j\).}
+\label{fig:fold}
+\end{figure}
+
+Take consecutive parameters \(v,v+1\) and pass the cup through the boundary sorting swaps.
+For the two lines alone, apply~\eqn{3} at \(v+1\) to the right end and its reflected form
+to the left. The resulting contractions are
+\[
+ \begin{aligned}
+  \sum_{e\sim b} H_a(v)H_e(v+1)W_{-2v}(a,b,b,e)\sqrt{S_e/S_b}
+  &=\sqrt{S_a/S_b}\,s(2v+2) U_+(v)U_-(v),\\
+  \sum_{a\sim b}\sqrt{S_a/S_b}\,H_a(1-v)H_e(-v)W_{2v}(a,b,b,e)
+  &=\sqrt{S_e/S_b}\,s(2-2v) U_+(v)U_-(v).
+ \end{aligned}
+\]
+
+The two boundary contractions share the single swap denominator \(\rho(2v)\).
+
+For every other parameter \(w\), its line crosses the paired steps together. To verify
+this, first undo the swaps of the pair with earlier direct lines on the reflected side,
+then perform the swaps with later reflected lines on the direct side. This order is
+obtained by sorting the pair internally first, then merging the earlier and later lists,
+keeping the two-step groups together. The two arguments on the west are \(v+w-1,v+w\) and
+on the east their negatives. The three-step rule and its reversal supply \(\rho(v+w-1)\)
+and \(\rho(v+w)\), cancelling exactly the two swap denominators. This proves preservation
+of the cup subspace, with the scalar after one turn equal to \(d(v)\), including the two
+column products.
+
+For example, with an earlier direct line of parameter \(w\) on the left, the local sorting
+word before sorting is direct, reflected, reflected, the last two carrying \(1-v, -v\). In
+column-vector order the west swap product is \(X_2(v+w)X_1(v+w-1)\). Contracting its first
+two output steps against a cup transposes this product and gives \(\rho(v+w-1)\) times the
+cup on its last two input steps. On the east side the arguments change sign and the action
+on the paired steps runs in the reverse direction and supplies \(\rho(v+w)\). For a later
+reflected line the west product \(X_i(v+w-1)X_{i+1}(v+w)\) acts on the direct cup and
+gives \(\rho(v+w-1)\). The transposed east product gives \(\rho(v+w)\). Thus the direction
+of the action reverses while the two scalar factors still cancel the denominators.
+
+Swaps involving neither paired step commute past these local reductions by choosing the
+stable sort in blocks. In particular the product of the two end scalars divided by
+\(\rho(2v)\) is precisely \(a(v)\). The periodic computation is the same column rule
+without the folds. All sorting is initially at generic arguments, with division only at
+swaps of reflected and direct lines. In particular no division by \(\rho(1)\) is used.
+
+\paragraph{The quotient by cups.}
+To see why the trace on the quotient is the continuant, first divide out cups among the
+first \(q-1\) steps, then the last possible cup. In path length \(k\) with ends \(a,b'\)
+the quotient by all cups has dimension one precisely when
+\[
+ |a-b'|\le k,\quad a-b'\equiv k\pmod 2,\quad
+ k+2\le a+b'\le 2r-2-k,
+\]
+and zero otherwise, for \(k\le r-1\). Indeed adjacent unlike steps can be interchanged up
+to a nonzero scalar. The legal paths are connected by these interchanges (lower peaks to
+reach the lowest path). When there is no one-choice reversal the functional assigning
+\((-1)^{\mathrm{inv}}\prod_{j=1}^{k-1}S_{h_j}^{-1/2}\) to a path annihilates every cup.
+Here \(\mathrm{inv}\) counts up-steps preceding down-steps. A one-choice reversal kills
+the class exactly when a path can contain \(1,2,1\) or \(r-1,r-2,r-1\), equivalent to
+violation of one of the last inequalities.
+
+The number of dimensions lost at the last cup is the dimension of the length \(q-2\)
+quotient, by summing the displayed indicator over penultimate heights and subtracting the
+length \(q\) indicator. The last cup factors through that shorter quotient, since any
+earlier cup on the shortened path maps to a cup already removed. Its image is exactly the
+space lost at the last step. The dimension count therefore proves injectivity on the
+shorter quotient.
+
+More explicitly let \(T_{j,q}\) be the trace after quotienting by the cups in the first
+\(j\) steps of the \(q\)-step space. The last-cup calculation, with the remaining \(q-j\)
+lines carried along, gives
+\[
+ T_{j,q}=T_{j-1,q}-d(z+j-2)\, T_{j-2,q-2}^{\mathrm{del}}
+\]
+where the deleted list omits positions \(j-1,j\). Trace subtraction is valid because the
+column and end maps above preserve the cup spaces, and on the last-cup image the map is
+the shorter one multiplied by \(d(z+j-2)\). The initial traces for \(j=0,1\) are the
+unfused product. Thus \(T_{q,q}=C_q\) by the matching recurrence. At \(q=r-1\) the two
+inequalities on the sum of the endpoints are incompatible.
+
+In a reflected strip this computation takes place on the direct paths with the join height
+summed as part of the trace. One first fixes the two external row configurations. The map
+around the fold is a sum over join heights of endomorphisms of the direct path spaces, and
+the diagonal blocks of this sum are the only blocks used by the trace. Cup insertion
+preserves all these endpoint conditions. This proves the first assertion of~\eqn{4}.
+
+\paragraph{Column zeros and coalescence.}
+At \(z+\delta_j=0\) the two-row transition at \(0,1\) has image in the east cup space,
+since the first face fixes the middle west height to the top east height and the second
+fixes it to the bottom east height. Writing the common east height as \(b\) and the two
+west outside heights as \(a,a'\), the second weight is \(\sqrt{S_e S_{a'}}/S_b\) for
+middle east height \(e\). This is a constant times the east cup coefficient. Thus the
+quotient map is zero and \(C_2(z)\) vanishes there. The return passage gives the other set
+of zeros in the reflected case. In a longer matching polynomial collect the two positions
+at \(z+i,z+i+1\) together. In this grouping the terms without an exterior dimer touching
+them contain \(C_2(z+i)\), and either exterior dimer contains \(F(z+i)\).
+
+First take generic distinct offsets, with their negatives also distinct in the reflected
+case. Summing the face shifts around a periodic row cancels the squared heights,
+giving degree \(N\) and total shift \(\sum_j\delta_j-N/2\). Thus \(T(z)T(z+1)\) and
+\(F(z-1)F(z+1)\) have degree \(2N\) and shift \(2\sum_j\delta_j\), hence identical
+multipliers under \(r\) and \(iL\). Every zero of their difference \(C_2(z)\)
+therefore recurs at all period translates. In the reflected row the opposite offsets
+cancel as shown below.
+
+The factors forced by different columns then have disjoint zero sets modulo periods
+in the range at hand. Clear the finitely many boundary denominators and coalesce the
+offsets by analytic continuation. This proves~\eqn{4}, including multiplicities.
+
+To justify coalescence, on a small disk about any prospective zero fix a contour avoiding
+the zeros for all nearby offsets. The holomorphic quotients after clearing the fixed
+denominators converge there by Cauchy's formula from convergence on the contour. This also
+handles coincidence with a fixed boundary pole.
+
+\subsection{Bounds independent of the width}\label{sub:2.3}
+
+Take a common eigenline, with zero offsets in the periodic case and \(\delta_j=iy\) in the
+reflected case. Use the same letters for the scalar continuants. For \(1\le q\le r-3\) put
+\(z=w+(1-q)/2\) and
+\[
+ Y_q(w)=\frac{C_{q-1}(z+1)C_{q+1}(z)}{\prod_{i=0}^{q-1}d(z+i)},\qquad
+ Y_0=Y_{r-2}=0 .
+\]
+Expansion at the first position, followed by induction, gives the continuant identity
+\[
+ C_q(z)C_q(z+1)-C_{q-1}(z+1)C_{q+1}(z)
+ =\prod_{i=0}^{q-1}d(z+i).
+\]
+The quotient of the first product by the right-hand side is thus \(1+Y_q\). Substitution
+at the neighboring indices gives
+
+\begin{equation}\label{eq:5}
+ Y_q(w-1/2)Y_q(w+1/2)=(1+Y_{q-1}(w))(1+Y_{q+1}(w)).
+\end{equation}
+On an eigenline \(T(1-\bar v)=\overline{T(v)}\) and \(d(-\bar v)=\overline{d(v)}\).
+Reversing the matching lists gives \(Y_q(-\bar w)=\overline{Y_q(w)}\).
+
+The moduli are \(iL\)-periodic. To check multipliers directly, in a periodic row the
+shifts of the theta factors sum to \(-N/2\) at zero offsets. In the double row write both
+arguments with positive coefficient of \(v\) using oddness. With middle endpoints
+\(b+e,b+e'\) the sum of the face shifts is \(-N+b(e'-e)\) (the opposite column offsets
+cancel), and the end factors add \(-2+b(e-e')\). Thus the degree and total shift are
+\(2N+4,-N-2\). In either case \(d(v)\) has the product multiplier of \(T(v)T(v+1)\). This
+proves the asserted periodicity by the matching expansion.
+
+After the cancellations in~\eqn{4} the only possible bulk denominators of \(Y_q\) are
+\(F(z-1)\) and \(F(z+q)\). Their zeros lie outside \(|\Re w|\le1/2\). The other factors
+have bounded pole orders at half-integer real parts with imaginary parts zero or \(L/2\)
+modulo the period. In particular \(Y_1\) has no boundary-factor pole on \(|\Re w|<1/2\),
+since \(\xi=\pm1/2\) and \(b+\xi\in[3/2,r-3/2]\).
+For example, for \(q\ge2\) the bulk factors forced in the numerator are
+\[
+ \prod_{j=1}^{q-2}F(z+j)\prod_{j=0}^{q-1}F(z+j).
+\]
+These cancel all factors except the two extremes in the denominator. For \(q=1\) the
+factor \(F(w)\) remains in the numerator. In the reflected case the apparent poles from
+\(1/a(w)\) in the open half-width strip are excluded by the locations of the zeros of
+\(s(2w\pm2)\) and \(U_\pm(w)\).
+
+\paragraph{A strip estimate with poles.} Write \(M_j(y)=\log^+|Y_j(iy)|\), taken to be
+zero for the two zero functions. On either edge, reflection makes the left side of~\eqn{5}
+at \(w=iy\) an absolute square. Thus~\eqn{5} bounds the log modulus by \(\log
+2+(M_{j-1}+M_{j+1})/2\). In the strip majorize the log modulus by the harmonic extension
+of this common edge bound plus the positive Dirichlet Green functions of the interior
+poles with multiplicities. This is the subharmonic maximum principle after cancelling
+logarithmic singularities. One justification at edge singularities is to take the two
+bounding lines a distance \(\eta\) inside the strip, avoiding poles, and let
+\(\eta\downarrow0\) at fixed width \(N\). Locally the logarithm of the modulus is a
+bounded smooth term plus integer multiples of \(\log|w-w_0|\). These boundary traces
+converge in \(L^1\), and the interior Green terms converge at each regular point. This
+gives the asserted majorization with the original edge data.
+
+The center kernel on the imaginary circle is the periodization of \(1/\cosh(\pi y)\) and
+has integral one.
+
+The map \(w\mapsto\tan(\pi w/2)\) takes \(|\Re w|<1/2\) to the unit disk, carrying \(0\)
+to \(0\). The Green function for a center source is therefore the periodization by \(iL\)
+of \(-\log|\tan(\pi w/2)|\). Its center integral over one period is
+\(\int_{\RR}-\log|\tanh(\pi y/2)|\,dy<\infty\), by logarithmic growth at zero and
+exponential decay at infinity. Integration gives
+\[
+ m_j\le (m_{j-1}+m_{j+1})/2+C(1+L),\qquad m_j=\int_0^L M_j(y)\,dy .
+\]
+Comparison with \(C(1+L)j(r-2-j)\) bounds every integral. The Poisson kernel on each
+smaller strip is bounded by \(C(1+L^{-1})\) by summation of its exponentially decaying
+translates.
+
+For \(Y_1\), which has no interior poles, we may subtract the Green functions of the \(N\)
+zeros from one group of \(F\) on the center line, counting multiplicity. Their common
+Green function on \(|\Re w|\le1/4\) is bounded below by \(c(1+L^{-1})\) for \(L\le
+L_0=-2\pi/\log x_0\). Indeed an interval of fixed length \(2(1+L_0)\) about the evaluation
+point contains at least \(c(1+L^{-1})\) translates, each contributing a fixed positive
+lower bound. The harmonic majorant contributes at most \(C(1+L)(1+L^{-1})\). Increasing
+the width threshold gives
+\begin{equation}\label{eq:6}
+ \sup_{|\Re w|\le1/4}|Y_1(w)|\le C\exp[-cN(1+L^{-1})].
+\end{equation}
+
+\paragraph{The surface factor.}
+For \(D\) define \(J\) analytic and nonzero on the physical strip, real positive on the
+real segment, symmetric about \(1/2\), with boundary modulus \(\sqrt{a(iy)}\) on both
+edges. More explicitly the boundary modulus is
+\[
+ |s(2+2iy)/s(1+2iy)|\,|s(1/2+iy)s(b+\xi+iy)|^2 .
+\]
+Factor out \(x^{2(z^2-z)/r}\) and extend the remaining periodic log modulus harmonically,
+choosing the analytic function with that real part to be real at the middle. For each
+cosine of frequency \(2\pi k/L\) the analytic extension uses \(\cosh(2\pi
+k(z-1/2)/L)/\cosh(\pi k/L)\). This also proves continuation across the edges and the
+asserted symmetry.
+
+Normalize \(D(z)\) by dividing by \(J(z)[K(z+iy)K(z-iy)]^N\) for common offset \(iy\), and
+the periodic row by \(K(z)^N\). Their eigenvalues \(v(z)\) now have periodic modulus and
+satisfy
+\[
+ |v(iu)|^2=1+Y_1(iu),\qquad
+ v(z)\overline{v(-\bar z)}=1+Y_1(z)
+\]
+in a collar of zero, by continuation and reflection, and likewise at \(1\). Indeed the
+denominator at \(iu\) has squared modulus \(d(iu)\), since each pair of bulk factors uses
+\(|K(is)|^2=\rho(is)\) and \(|J(iu)|^2=a(iu)\) in the reflected case. The numerator uses
+\(T(1+iu)=\overline{T(iu)}\). In the periodic case the shift at zero has modulus one. For
+the double row the normalization at \(1/2\) amounts to dividing \(A_N^*A_N\) by
+\[
+ B_{bc}=\frac{J(1/2)}{S_b S_c}.
+\] In particular \(B_{bc}\) is independent of \(y\) and tends to one as \(x\downarrow0\)
+since the power of \(x\) in \(J(1/2)\) is
+\[
+ f(2)-f(1)+2\big(f(1/2)+f(b+\xi)-2f(1)\big)-\frac{1}{2r}
+ =f(b)+f(c)-2f(1)
+\]
+and the remaining factors tend to one.
+
+For comparison with finite strips, let \(a_j(h)=(x^{jh}+x^{j(r-h)})/[j(1-x^{jr})]\),
+\(\ell_j=-j\log x\), \(d=(b+c)/2\). The preceding harmonic extension gives
+\[
+ \log B_{bc}=\sum_{j\ge1}\left[
+ \frac{a_j(1)-a_j(2)}{\cosh \ell_j}
+ -2\frac{a_j(1/2)+a_j(d)}{\cosh(\ell_j/2)}
+ +a_j(b)+a_j(c)+2a_j(1)\right].
+\]
+To see this, expand the log modulus of \(E_{h+iy}\) in cosines. Its nonconstant
+coefficient at frequency \(2\pi j/L\) is \(-a_j(h)\) for \(0<h<r\). The \(2iy\) argument
+doubles the Fourier frequency in the first term and the remaining two denominator factors
+\(E_1\) contribute \(2a_j(1)\).
+
+\paragraph{Separation of the two spectral classes.}
+By~\eqn{6}, the collar identity has nonzero right-hand side for large \(N\) and \(|\Re
+z|\le1/4\). Both factors are analytic there. Hence each eigenvalue has a zero-free collar
+of fixed width at either edge. The maximum principle and periodic modulus give
+\(|v|\le1+Ce^{-cN}\) throughout the strip. If it has a zero in the strip, the disk Schwarz
+lemma bounds its modulus strictly below one on each closed interior substrip. For a
+uniform bound, translate the zero to imaginary distance at most \(L_0\) from the test
+point and map the strip to the disk. If it has no zero, the minimum principle gives a
+matching lower bound \(1-Ce^{-cN}\).
+
+For these zero-free eigenvalues the gradient of \(\log|v|\) is exponentially small up to
+the edges by~\eqn{6}, harmonic reflection into the collars and the interior gradient
+estimate. The Cauchy--Riemann equations bound the variation of the phase by the same
+estimate along paths of bounded length. In the periodic case this compares \(v(z)\) to the
+shift eigenvalue \(v(0)\) throughout one period.
+
+For an eigenvalue with a strip zero, the inward derivative of \(\log|v|\) at zero is \(\le
+-c\). To obtain the bound, subtract \(\frac12\Re\log(1+Y_1(z))\) in the collar and compare
+with a negative linear function vanishing at zero, using the strict upper bound at \(\Re
+z=1/8\).
+
+Testing the gap at \(1/2\) shows by continuity that the counts in the two classes are
+constant as \(x\) varies. There \(G\) tends as \(x\downarrow0\) to the indicator of
+equality on both diagonals, uniformly in imaginary coordinate over one period, up to
+phases tending to one on the surviving entries. Thus a periodic row retains the
+alternating words and an open row from \(b,b\) to \(c,c\) retains exactly one. For the
+open row we use \(B_{bc}\to1\). At each fixed sufficiently large \(N\) these limits count
+the singular values near one and prove Proposition~\ref{prop:gap}.
+
+\paragraph{Trace norm.}
+For a fixed \(x\) there is also a useful summability bound
+\begin{equation}\label{eq:7}
+ \|V_N(z)^h\|_1\le C\quad(C_0\log N\le h\le C_1N)
+\end{equation}
+on closed interior substrips, with exponentially decaying complementary trace norm \(O(N^C
+q^h)\). Indeed at \(1/2+iy\) the row is Hermitian, so the sum of \(2m\)-th powers of its
+singular values is the trace after exchanging the axes, at most
+\((r-1)^{2m}(1+Ce^{-cm})^N\). Take \(m\) a sufficiently large multiple of \(\log N\).
+
+For an eigenvalue \(v\) and middle-line harmonic mass \(\alpha\) in the appropriate half
+strip, let \(\omega\) be the middle-line harmonic measure normalized to mass one. Then
+\[
+ |v(z)|^{2m/\alpha}\le (1+Ce^{-cN})^{2m(1-\alpha)/\alpha}
+ \int |v(1/2+iy)|^{2m}\,d\omega(y).
+\]
+Indeed, interpolating each log modulus from this line to the nearer edge, then using
+Jensen's inequality, gives the display. Summing and rounding up the power gives a
+polynomial bound since \(\alpha\) stays bounded below. The gap absorbs this polynomial
+after another \(O(\log N)\) steps. This proves~\eqn{7}.
+
+\section{Local transport and a cut}\label{sec:3}
+
+We transport each alternating word from \(x=0\) inside the separated periodic subspace. To
+cut this transport into intervals we need localization with bounds integrable at \(x=0\).
+We use the idea of quasiadiabatic continuation~\cite{HW} and the local spectral flow
+of~\cite{BMNS}, giving the estimates for the present shrinking lower bound on the gap.
+
+Errors called rapid in \(m\), written \(O(m^{-\infty})\), are bounded by \(C_k m^{-k}\)
+for every \(k\). Until otherwise specified they are uniform for \(0<x\le x_0\). Set
+\(w=\sqrt x\). Align the shift and define the local generator by differentiation at zero.
+\[
+ H_N=\frac{2}{|\log x|} R^{-1} V_N'(0)=\sum_i h_i .
+\]
+The derivative replaces one gate on three consecutive heights, because every other gate is
+an identity on the moving path. The local gate derivative is symmetric in the two
+intermediate heights at zero, so this operator is real symmetric. Extend each term by zero
+on illegal triples. These terms commute with the illegal-edge projections. They are smooth
+for \(w>0\) and extend with a continuous first derivative to \(w=0\). In the order of the
+three face types, the entries of \(k(z)G_z\) are
+\begin{equation}\label{eq:8}
+ \begin{gathered}
+ x^{z/2}\frac{E_{1-z}}{E_1}
+       \left(\frac{E_{h+1}E_{h-1}}{E_h^2}\right)^{z/2},
+ \qquad
+ x^{(1-z)/2}\frac{E_z}{E_1}
+       \left(\frac{E_{h+1}E_{h-1}}{E_h^2}\right)^{(1-z)/2},\\
+ \frac{E_{h+ez}}{E_h}\left(\frac{E_h}{E_{h+e}}\right)^z .
+ \end{gathered}
+\end{equation}
+At zero the scaled derivative tends to minus the indicator of unequal outside heights.
+Terms such as \(\log(E_h)/\log x\) have bounded first derivative in \(w\). For the
+off-diagonal entry differentiation of \(1-x^z\) at zero cancels the logarithm in the
+scale, leaving a factor \(w\). The remaining products and their first \(w\) derivatives
+converge locally uniformly at this endpoint. By the derivative estimates in
+Section~\ref{sec:2} the upper band of \(H_N\) is separated by at least \(c/(1+|\log w|)\)
+on legal rows, with the same thresholds in \(N\). Its initial basis is the alternating
+words \(|g\rangle\).
+The derivative estimates apply to \(H_N\) because its eigenvalues on the common eigenlines
+are \(2(\log |v|)'(0)/|\log x|\), the derivative being in the real direction. The limiting
+diagonal operator has precisely the alternating words in its kernel on the legal subspace.
+\subsection{Orthogonal transport and locality}
+Let \(U_N\) be the orthogonal transport defined by \(U_N'=D_N U_N\), \(U_N(0)=I\), where
+the derivative is now in \(w\) and
+\[
+ D_N=i\int_{\RR} F_*(\Delta s)e^{isH_N}H_N'e^{-isH_N}\,ds,
+ \qquad \widehat F_*(v)=i\chi(v)/v .
+\]
+Use \(\widehat F(v)=\int F(s)e^{ivs}ds\), a smooth even cutoff \(\chi\) zero for
+\(|v|\le1/2\), one for \(|v|\ge1\), and a lower gap bound \(\Delta=c/(1+|\log w|)\).
+Inverse Fourier transformation gives a real odd integrable filter of rapid decay (bounded
+near zero by the sine integral, with arbitrary inverse powers at infinity by integration
+by parts).
+
+In an eigenbasis with \(H_N\) eigenvalues \(\varepsilon_a\), the cross-gap entries are
+\((H_N')_{ab}/(\varepsilon_b-\varepsilon_a)\), so the band projection \(\Pi_N\) satisfies
+\(\Pi_N'=[D_N,\Pi_N]\). This follows by differentiating \([H_N,\Pi_N]=0\) and
+\(\Pi_N^2=\Pi_N\) on the legal subspace. The generator is real skew-symmetric, integrable
+at zero for fixed \(N\), translation and reflection equivariant and preserves every bond
+constraint. Write \(\Omega_{g,N}=U_N|g\rangle\).
+
+For subsequent uniformity we record the locality proof. For a skew interaction \(D=\sum_Z
+D_Z\) on intervals put
+\(J_k=\sup_i\sum_{Z\ni i}|Z|(1+\operatorname{diam} Z)^k\|D_Z\|\).
+A conjugated operator of initial support \(A\) commuted with an operator on \(B\) has norm at most
+\[
+ 2\|O_A\|\|O_B\|\,|A|(1+\dist(A,B))^{-k}
+ \exp(2\int J_k).
+\]
+Indeed differentiate the commutator, using unitary conjugation to remove the homogeneous
+part coming from the terms meeting \(A\). The remaining bound iterates over chains of
+intersecting intervals, starting at \(A\) and ending at \(B\). The product of the distance
+weights dominates the required weight, choices of intersection sites cost \(|Z|\), and
+time ordering gives the factorial. Exponential weights give \(C|A|e^{v|s|-d}\) for the
+finite-range \(H_N\) evolution at distance \(d\).
+
+In each filter integral restrict the evolution of \(h_i'\) to radius \(l\). Duhamel's
+formula bounds the change by integrating the commutators with the omitted boundary terms,
+giving \(C(1+l)e^{-l/2}\) for \(|s|\le l/(2v)\) and a constant thereafter. Thus the filter
+error is \(C_k(1+l)^{-k}(1+\Delta^{-1})^{k+2}\).
+
+Use differences of successive radii as the interval terms of \(D_N\), assigning the whole
+interval as support. All \(J_k\) are integrable, by using \(k+5\) in the last bound.
+Indeed each radius costs \(O((1+l)^2)\) in the site sum including the interval size, and
+every fixed power of \(1+|\log w|\) is integrable at zero.
+
+The same commutator proof and Duhamel comparison now show that conjugation can be
+restricted to an \(l\)-neighborhood with error \(C_k\|O_A\|(1+|A|)^2(1+l)^{-k}\). In this
+comparison omitted terms starting closer than \(l/2\) have diameter at least \(l/2\), and
+the more distant ones are summable by the commutator bound. This also applies to unions of
+intervals and to an arbitrary bounded test on a long block.
+\subsection{Separating intervals at prescribed sites}
+For cut sites remove every generator interval containing a cut, obtaining
+\(U^{\mathrm{sep}}\). The relative evolution \((U^{\mathrm{sep}})^*U\) is generated by the
+omitted terms conjugated by \(U^{\mathrm{sep}}\). Per cut there are at most \(2l+1\)
+centers at radius \(l\). We keep radii up to \(m/40\) and restrict their conjugations to
+distance \(m/10\) from the cut. The preceding bounds give a rapid error per cut in
+operator norm, and the truncated factors at cuts of separation at least \(m\) are
+independent.
+
+The truncated evolution depends only on the local interval data. Two larger circles
+therefore give the same truncation on identification of the neighborhoods. The rapid error
+makes this a Cauchy approximation in operator norm, after tensoring by identities. This
+constructs a norm limit at one cut on the Hilbert space with orthonormal basis the finite
+changes of \(g\). Its image of \(g\), denoted \(\Xi\), is within \(O(w(1+|\log w|)^C)\) of
+\(g\), by the integrated bounds. It depends continuously on \(w\).
+
+Split at a site with background \(b\), and identify the two halves by reflection. At each
+recorded central height \(a\) the coefficient matrix of \(\Xi\) is symmetric. In fact it
+is positive semidefinite. The sign will matter when comparing an interval vector on one
+side of a square with its reflection on another.
+
+Cut the circle of length \(2m\) at opposite sites (\(m\) even). For each pair of endpoint
+heights, use the two open half words, identified by reflection, as the row and column
+indices of a coefficient matrix. A reflection-symmetric vector then gives a list of
+symmetric matrices. The operator \(V_{2m}(1/2)^{2m}\) preserves the cone of positive
+semidefinite matrices because fixing the two vertical seam words makes the two halves
+reflected copies, acting by \(A\mapsto M A M^T\). It is within \(Ce^{-cm}\) of the band
+projection in operator norm.
+
+Write \(A=\Omega_{g,2m}=A_+-A_-\) for the positive and negative parts of the symmetric
+blocks, and \(T=V_{2m}(1/2)^{2m}\). The spectral absolute value \(|A|=A_++A_-\) has
+Hilbert--Schmidt norm one and
+\[
+ \langle |A|,T|A|\rangle-\langle A,TA\rangle
+ =4\langle A_+,TA_-\rangle\ge0.
+\] Since \(T\) differs from \(\Pi_{2m}\) by \(O(e^{-cm})\), this implies
+\(\|(I-\Pi_{2m})|A|\|^2=O(e^{-cm})\). For interval reductions we retain the two
+endpoint heights as classical indices, dephasing only those sites. On one open half
+the reduced states of \(|A|\) and \(A\) agree in each endpoint block since
+\(|A|^2=A^2\).
+
+The label \(g\) can be read to rapid accuracy on the interior of that half by conjugating
+the two background height projectors on an adjacent pair by \(U_{2m}\) and truncating at
+distance \(m/5\). More precisely, the transported projection has expectation one in
+\(\Omega_{g,2m}\) and zero in all other transported words, and the truncated expectation
+agrees for \(A\) and \(|A|\). Thus only the \(g\) coefficient of the band projection of
+\(|A|\) can have appreciable norm. Hence \(|A|\) is rapidly close to \(A\) or \(-A\), and
+continuity from zero selects the positive sign uniformly.
+
+Undoing the separate evolutions on the two halves preserves the cone, since they act by
+the same real orthogonal map after reflection. The two independent truncated cut matrices
+therefore have tensor product positive up to rapid error in Hilbert--Schmidt norm. As
+\(m\) is even the two factors are identical after reflection. In the limit every product
+of two eigenvalues of the single cut is nonnegative, including products from different
+heights. Continuity and unit norm choose the positive sign.
+
+\paragraph{Half paths and interval vectors.}
+We can consequently use the same orthonormal half vectors on the two sides, recording
+height \(a_i\) and singular value \(d_i>0\), with \(\sum_i d_i^2=1\).
+
+For even \(m\), the finite truncation at radius \(m/10\) may be replaced by its positive
+part and renormalized at rapid cost since orthogonal projection onto the positive cone is
+contractive in Hilbert--Schmidt norm. Discard values below \(e^{-C m}\) for a sufficiently
+large constant depending on \(r\), again at rapid cost by dimension, and renormalize once
+more so that \(\sum_i d_i^2=1\) exactly. The values converge in squared-sum norm when
+ordered at each height, by the singular value variational principle and convergence of
+total squared mass. We use the same notation for truncated lists when working at length
+\(m\).
+
+Let \(\phi_{ij}\) be the vector on the \(m-1\) open sites between cuts, made from the two
+half vectors at the ends, the unchanged background between them and finally the separated
+interval evolution. At fixed endpoint heights these are orthonormal, and reversal gives
+\(\phi_{ji}\). In a circle built from any fixed number (at least three) of such intervals
+the state is, up to rapid error, the contraction with one shared label, height and factor
+\(d_i\) per cut. Explicitly, for \(k\) intervals the approximation in the path basis is
+the sum over \(i_1,\ldots,i_k\) of
+\[
+ \bigotimes_{\nu=1}^k\big(d_{i_\nu}|a_{i_\nu}\rangle\otimes
+ \phi_{i_\nu i_{\nu+1}}\big),\qquad i_{k+1}=i_1 .
+\]
+Different lists are orthogonal by the endpoint heights and interval orthogonality. In
+particular the limiting diagonal law at a site assigns \(a\) probability
+\(\sum_{a_i=a}d_i^2\). The construction also permits any normalized half test vector
+supported on changes within \(m/10\) of a cut with the indicated height and legal
+continuation.
+
+\section{A square with four cut vectors}\label{sec:4}
+
+The equality of the endpoint phases below will restrict ratios of cut values to a
+geometric progression. More than one path can have the same phase, so this leaves a
+multiplicity problem. We first show that a scalar square contraction nearly attains its
+norm. We then vary the two half vectors at one corner independently. This turns scalar
+near-equality into an estimate on the entire half-path space.
+
+Use an \(m\) by \(m\) square, \(m\) even, with the same background height \(b\) at its
+four corners. In this section \(m\) is an auxiliary length in the cut construction. Index
+NW, NE, SE, SW in that cyclic order by \(i,j,k,l\). Write \(Q_z(i,j,k,l)\) for the
+contraction of its faces \(G_z\) with \(\phi_{ij},\phi_{jk},\phi_{kl},\phi_{li}\) along
+the four edges in cyclic order and the recorded heights at the corners. Define
+\[
+ Z_m(z)=\sum_{i,j,k,l}(d_i d_k)^{2-z}(d_j d_l)^{1+z} Q_z(i,j,k,l).
+\]
+At \(\Re z=0\), fix \(i,k\). The input boundary is the orthogonal sum over \(j\) with
+coefficient \(d_j^{1+z}\), and the other boundary the corresponding sum over \(l\). Both
+have norm one. Sum over \(i,k\) with absolute weights \(d_i^2 d_k^2\). On the other edge
+interchange the pairs. The finite sum is bounded on the closed strip for each \(m\), so
+three-lines applies. Thus \(|Z_m|\le1\) and \(Z_m(0)=Z_m(1)=1\) by the path identities.
+
+\paragraph{The derivative at the identity.}
+The number \(Z_m'(0)\) is rapid in \(m\), allowing a factor \(1+|\log x|\).
+Differentiation of the powers cancels exactly since at zero \(Q_0=\ind_{\{j=l\}}\). Indeed
+the log derivative of the powers then averages \(2\log d_j-\log d_i-\log d_k\) against
+three copies of the probability vector \((d_i^2)_i\).
+
+For the gate derivatives align the top-right path of length \(2m\) with the left-bottom
+path. A single differentiated face is the local derivative on one path triple with every
+other gate acting as the identity. Its expectation is in the mixture with endpoints
+\(i,k\) weighted by \(d_i^2d_k^2\) and middle vector \(\sum_j
+d_j\phi_{ij}|a_j\rangle\phi_{jk}\). On the circle of length \(4m\), dephasing
+the two endpoints preserves this expectation since each gate derivative is diagonal
+on any endpoint it touches. At fixed endpoint heights, tracing the two complementary
+arcs forces identical \(i,k\) in bra and ket by interval orthogonality, giving the
+stated mixture up to rapid error.
+
+In \(\Omega_{g,4m}\) the sum of the expected local derivatives around the full circle is
+exponentially small by Section~\ref{sec:2}, since it is the expectation of
+\(R^{-1}V_{4m}'(0)\). The differentiated expectation may depend on parity, but the sweep
+visits each path index \(h=1,\ldots,2m-1\) exactly \(\min(h,2m-h)\) times. For even \(m\)
+the total number of visits of each parity is \(m^2/2\). Thus if the two expectations are
+\(a_0,a_1\), the sum around the circle is \(2m(a_0+a_1)\) and the square contributes
+\(m^2(a_0+a_1)/2\) up to rapid errors. Index the faces by row \(p\) and column \(q\) from
+NW, starting at one. The path index is \(p+q-1\), giving the stated visit count. See
+Figure~\ref{fig:visits}.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(344,116)
+\put(22,18){\framebox(80,80){}}
+\multiput(42,18)(20,0){3}{\line(0,1){80}}
+\multiput(22,38)(0,20){3}{\line(1,0){80}}
+\put(32,88){\makebox(0,0){1}}\put(52,88){\makebox(0,0){2}}
+\put(72,88){\makebox(0,0){3}}\put(92,88){\makebox(0,0){4}}
+\put(32,68){\makebox(0,0){2}}\put(52,68){\makebox(0,0){3}}
+\put(72,68){\makebox(0,0){4}}\put(92,68){\makebox(0,0){5}}
+\put(32,48){\makebox(0,0){3}}\put(52,48){\makebox(0,0){4}}
+\put(72,48){\makebox(0,0){5}}\put(92,48){\makebox(0,0){6}}
+\put(32,28){\makebox(0,0){4}}\put(52,28){\makebox(0,0){5}}
+\put(72,28){\makebox(0,0){6}}\put(92,28){\makebox(0,0){7}}
+\put(15,104){\makebox(0,0){\(i\)}}\put(109,104){\makebox(0,0){\(j\)}}
+\put(15,12){\makebox(0,0){\(l\)}}\put(109,12){\makebox(0,0){\(k\)}}
+\put(183,18){\framebox(140,80){}}
+\put(183,98){\circle*{4}}\put(323,98){\circle*{4}}
+\put(183,18){\circle*{4}}\put(323,18){\circle*{4}}
+\put(176,104){\makebox(0,0){\(a\)}}\put(333,104){\makebox(0,0){\(a_j\)}}
+\put(174,12){\makebox(0,0){\(a_l\)}}\put(333,12){\makebox(0,0){\(a_k\)}}
+\put(253,108){\makebox(0,0){\(\phi_{ij}\)}}
+\put(253,8){\makebox(0,0){\(\phi_{kl}\)}}
+\put(167,58){\makebox(0,0){\(\phi_{li}\)}}
+\put(336,58){\makebox(0,0){\(\phi_{jk}\)}}
+\thicklines
+\put(183,98){\line(1,0){29}}\put(183,98){\line(0,-1){23}}
+\put(202,87){\makebox(0,0){\(v\)}}
+\put(193,76){\makebox(0,0){\(w\)}}
+\put(253,55){\makebox(0,0){\(M_a(z)\)}}
+\end{picture}
+\caption{Left, the path index visited by each face for \(m=4\). Right, the two half
+vectors at the NW vertex are varied independently with height \(a\) fixed. The three other
+corners retain their sums.}
+\label{fig:visits}
+\end{figure}
+
+The two individual expectations may differ. The nonnegative harmonic function \(1-\Re
+Z_m\) is therefore rapid on compact interior sets, by Harnack's inequality from a real
+point \(s\downarrow0\). For a compact subset \(K\) of the open strip, the disk form of
+Harnack's inequality gives a factor at most \(C_K/s\) for small \(s>0\). Hence
+\[
+ \sup_{z\in K}(1-\Re Z_m(z))
+ \le C_K\lim_{s\downarrow0}\frac{1-\Re Z_m(s)}{s}
+ =-C_K\Re Z_m'(0).
+\]
+
+The error is rapid also on bounded parts of both edges, for fixed \(x\) or for \(m\asymp
+x^{-\eta}\) with any fixed \(\eta>0\). Indeed each edge gate has derivative \(O(1+|\log
+x|)\) by~\eqn{8}, and every retained \(|\log d|\) is \(O(m)\). In a disk of radius
+\(c/(m^2(1+|\log x|))\) about an edge point the product norm is bounded by
+\((1+C/m^2)^{m^2}\) times a constant from the powers. Cauchy's estimate gives a polynomial
+derivative bound. Move in by \(m^{-A}\), use Harnack with cost \(O(m^A)\), then return
+using this derivative bound, taking \(A\) as large as necessary. Finally
+\(|1-Z_m|^2\le2(1-\Re Z_m)\) gives the same rapid estimates for \(|1-Z_m|\).
+
+\paragraph{The imaginary period.}
+At \(\ii L\), put \(p_i=P_{a_i}d_i^{-\ii L}\). By~\eqn{2} the corner phases are the only
+surviving factors in the sweep, so
+\[
+ Z_m(\ii L)=\left(\sum_i d_i^2p_i\right)^2
+             \sum_j d_j^2 p_j^{-2},\qquad
+ |Z_m(\ii L)|\le \left|\sum_i d_i^2 p_i\right|^2.
+\]
+At fixed \(x\) the ordered lists converge in \(\ell^2\). One may first restrict the last
+sum in the bound to finitely many positive limiting values and then bound the omitted mass
+by the corresponding sum of squares. Equality in the triangle inequality forces the same
+phase for all positive labels of the limiting cut. Since \(\log x=-2\pi/L\) and all
+recorded heights have the same parity, we obtain
+
+\begin{equation}\label{eq:9}
+ d_i^2/d_h^2=(E_{a_i}/E_{a_h}) x^k,\qquad
+ k\in\ZZ,\quad (-1)^k=\ii^{a_i-a_h}.
+\end{equation}
+We next determine how often each power occurs.
+
+\subsection{A matrix estimate, including absent levels}\label{sub:4.1}
+
+Fix the NW height \(a\) and replace the half vectors there on the top and left by
+arbitrary unit vectors \(v,w\) in the truncated legal half space at \(a\). Keep the other
+ends of these intervals and their interval evolutions. Omit the sum over \(i\) and its
+factor \(d_i^{2-z}\). This defines a matrix \(M_a(z)\) by
+\[
+ v^T M_a(z) w=\sum_{j,k,l}d_k^{2-z}(d_jd_l)^{1+z}
+ Q_z\big((a;v,w),j,k,l\big),
+\]
+where the first corner denotes the two replacements just described. In its domain all
+changes are confined to the first \(\lfloor m/10\rfloor\) sites on a half path continuing
+as the background. Use real test vectors or complexify bilinearly. For each fixed
+\(0<s<1\) we claim, in operator norm,
+\begin{equation}\label{eq:10}
+ M_a(s)=\sum_{i:a_i=a} d_i^s |v_i\rangle\langle v_i|+O(m^{-\infty}),
+\end{equation}
+where \(v_i\) are the truncated orthonormal half vectors. The bound holds also along the
+power relation between \(m\) and \(x\) just specified.
+
+At \(\Re z=0\) the earlier norm argument applies with these two unit tests. At \(z=1+iy\)
+fix \(j,l\). In the sweep from top-left to right-bottom, the sector \(a\) is one
+orthogonal input block. The map on that block from the two half test spaces into the pair
+of sides is isometric, with their separate interval evolutions. The output test, summed
+over \(k\) with coefficients \(d_k^{1-iy}\), is unit. Hence its pullback to all input
+blocks has Euclidean norm at most one, equivalently Hilbert--Schmidt norm at most one as a
+direct sum of matrices on the half test spaces. Averaging over \(j,l\) with the complex
+weights \(d_j^{2+iy}d_l^{2+iy}\) preserves that bound.
+
+In particular, putting
+\[
+ \mathcal M(z)=\bigoplus_a M_a(z),\qquad
+ \mathcal D(z)=\bigoplus_a\sum_{i:a_i=a}d_i^z|v_i\rangle\langle v_i|,
+\]
+we have \(\|\mathcal M(1+iy)\|_{\hs}\le1\) and
+\(Z_m(1+iy)=\langle \mathcal D(1+iy),\mathcal M(1+iy)\rangle_{\hs}\), with conjugation in
+the first argument and \(\|\mathcal D(1+iy)\|_{\hs}=1\). Consequently
+\[
+ \|\mathcal M(1+iy)-\mathcal D(1+iy)\|_{\hs}^2
+ \le 2(1-\Re Z_m(1+iy)).
+\] This includes the orthogonal complements of the listed vectors.
+
+For any scalar unit pairing of the difference in~\eqn{10}, the strip bound is two and on
+\(1+i[-1,1]\) it is rapid. The maximum principle for the log modulus, using the positive
+harmonic measure of that interval, proves~\eqn{10} uniformly over the tests.
+
+\subsection{Reading the multiplicities at the cold endpoint}\label{sub:4.2}
+
+Take \(m\) to be the nearest even integer to \(x^{-1/40}\) and fix \(0<s<1/10\). The
+following second estimate is on that same half space. In the ordinary path basis it reads
+\begin{equation}\label{eq:11}
+ M_a(s)=\operatorname{diag}_{h_0=a}
+ x^{s D(h)/2}+O(x^{1/4}),\qquad
+ D(h)=\sum_{j\ge1} j\ind_{h_{j-1}\ne h_{j+1}} .
+\end{equation}
+We give the bounds since norm convergence without a rate would miss higher multiplicities.
+
+The leading unit half vector, with sign chosen towards the background, is within
+\(O(\sqrt{x}(1+|\log x|)^C)+O(m^{-\infty})\) of the unchanged path and its singular value
+is within that error of one, by the rank-one limit of the cut matrix. The leading vector
+belongs to height \(b\) for small \(x\), since other height blocks are orthogonal to the
+unchanged path. Deleting all other indices at one of \(j,k,l\) costs at most the square
+root of their total squared mass on \emph{each} edge of the strip, by the same sweep
+Cauchy inequalities. Interpolation preserves this estimate. For instance, on an edge where
+the omitted index has exponent of real part one, orthogonality gives the square root of
+its tail mass. Where the real part is two, summing absolute coefficients costs only the
+tail mass itself. This avoids summing fractional powers over an exponentially long list.
+
+The remaining interval evolutions differ from the identity by \(O(m\sqrt x(1+|\log
+x|)^C)\), by integrating the norm of the generator. At real \(s\) the individual gates in
+the sweep from top-right to left-bottom are within \(C x^{(1-s)/2}\) of diagonal gates
+which keep the intermediate height, assigning \(x^{s/2}\) for unequal outside heights and
+1 otherwise. This is~\eqn{8}, using \(k(s)=1+O(x)\) and the possible smallest positive
+exponent \(1-s\) on a surviving diagonal. Their product differs by at most \(C m^2
+x^{(1-s)/2}\exp(Cm^2x^{(1-s)/2})\). The remaining endpoint and interval errors can be
+taken in ordinary norm against this bounded product.
+
+With unchanged NE, SE and SW half paths, only the initial portion of the aligned path can
+have defects. A diagonal sweep therefore pairs a half path only with its identical copy. A
+straight step at position \(j\) in this initial portion contributes \(x^{s/2}\) on each of
+its \(j\) visits. This gives exactly~\eqn{11}, including the last possible defect next to
+the tail. All stated errors are \(O(x^{1/4})\).
+
+\paragraph{Counting and continuing the levels.}
+Fix any integer \(D_0\) and choose \(s\) so small that \(s(D_0+1)/2<1/4\). The two
+right-hand operators in~\eqn{10} and~\eqn{11} are positive and act on the same space.
+Their difference has norm \(O(x^{1/4})\), whether or not \(M_a(s)\) is symmetric. By the
+variational bound on eigenvalues, the ordered \(d_i^s\) at each height agree through level
+\(D_0\) with these path powers up to \(O(x^{1/4})\), counting multiplicities, and the rest
+are bounded by \(x^{s(D_0+1)/2}+O(x^{1/4})\). Replacement by the true cut list costs a
+rapid error to the power \(s\), still smaller than \(x^{1/4}\). Every path of cost at most
+\(D_0\) is represented once for large \(m\), since its tail after \(D_0\) is forced.
+
+The ordered values \(d_i^2/E_{a_i}\) divided by their maximum are continuous within each
+height, padding by zeros. By~\eqn{9} each is zero or a nonnegative integral power of
+\(x\). A positive branch has a locally constant exponent and cannot end at a zero at an
+interior \(x\), by continuity.
+
+More precisely, each connected component of the positive set of a fixed ordered entry has
+the form \(d_i^2/E_{a_i}=M(x)x^k\) there, with \(M\) the maximum. This formula has a
+strictly positive limit at every interior endpoint. The component must therefore be the
+whole interval \((0,1)\). The maximum is positive and continuous by squared-sum
+continuity.
+
+Since \(E_a\to1\) and the unique greatest value at small \(x\) comes from the unchanged
+path,~\eqn{11} identifies all exponents at all \(x\), with no additional branches. To make
+this last identification explicit, an ordered entry matched to cost \(D\le D_0\) has
+\(d_i^s=x^{sD/2}(1+o(1))\). Its normalized ratio to \(M(x)\) is therefore \(x^D(1+o(1))\)
+after taking the power \(2/s\) and dividing by \(E_{a_i}\). The integer exponent must be
+\(D\). The bound on the rest excludes any other entry of exponent at most \(D_0\). Every
+positive branch has finite exponent, so letting \(D_0\) increase exhausts the list. We
+have proved
+\[
+ \sum_{i:a_i=a} d_i^2=M(x) E_a X(a,b,c;x^2).
+\]
+Normalization determines \(M(x)\) and gives the claimed one-site probabilities in the
+transported state.
+\subsection{Separation of the labels and the truncation error}
+To distinguish the ordered states we use both sublattices. For edges \((b,c)\) with the
+parity of \(b\) fixed, the index \(j=\min(b,c)\) runs from \(1\) to \(r-2\) and determines
+the ordered pair. Going backwards at path step \(k\) preserves this edge index or switches
+two neighboring indices whose edges share the height at \(k\). The matrix is a direct sum
+of \(1\) and consecutive blocks
+\(\left(\begin{smallmatrix}1&x^k\\x^k&1\end{smallmatrix}\right)\) in alternating
+matchings. The ordering of input and output edges is by their smaller endpoint at each
+step, so all minors are nonnegative. The infinite product converges in norm, since \(\sum
+x^k<\infty\).
+
+Every two-index principal minor of any tail is at least \(\prod_k(1-x^{2k})>0\) by
+Cauchy--Binet. Every ordered two-index minor of the full product is positive. Indeed, in a
+sufficiently long initial part one can move two tokens, one at a time, between their
+ordered positions along the line, waiting for the appropriate matching and never
+colliding. The corresponding minors are positive.
+
+Group consecutive rows by initial height and multiply each resulting row by \(E_a\). For
+any two different initial heights of the prescribed parity, the corresponding order-two
+minor is a positive multiple of a sum of strictly positive minors. Normalizing columns
+preserves the sign. For two normalized columns \(p,q\) in increasing order, the difference
+of means is
+\[
+ \sum_{a<d}(d-a)(p_a q_d-p_d q_a)>0.
+\]
+The means are therefore strictly ordered within each parity. The two parity supports are
+disjoint. At \(x=0\) the pair of sublattice means is simply \((b,c)\), so the pairs remain
+separated there as well. We retain the checkerboard class as a discrete part of the label.
+All comparisons of mean pairs below are within that class.
+
+There is also a direct uniform tail bound. Given the two terminal heights, specifying the
+set of straight steps determines the path backwards. The omitted paths have a straight
+step beyond \(m\). Dropping the legality constraint on the set of straight steps and
+summing over one marked step gives an upper bound on their weight of
+\(\prod_{j\ge1}(1+x^j)\sum_{j>m}x^j\).
+The denominator contains the unchanged path of weighted mass \(E_b\). The infinite
+probability vector is a mixture of the truncated vector and the normalized omitted part,
+with the latter coefficient bounded by the omitted mass divided by \(E_b\). Consequently
+the variation error after normalization is bounded by
+\begin{equation}\label{eq:12}
+ C_x x^{m+1}/(1-x),\qquad C_x=\frac{\max E_a}{\min E_a}\prod_{j\ge1}(1+x^j).
+\end{equation}
+Here and below heights in a maximum or minimum range over \(1,\ldots,r-1\).
+
+\section{A prescribed row and its phase}\label{sec:5}
+
+From now on \(x\) is fixed except in the continuity argument assigning the labels. For
+even circumference \(n\) write \(v_g\) for the basis vector of the alternating row,
+\(\Pi\) for the full band projection and \(P=V_n(t)\). Write \(g+1\) for the background
+with the two heights exchanged. Let
+\[
+ \sigma_g=-\tfrac14\log B_{bc},\qquad a_n=\|\Pi v_g\|.
+\]
+The order of the pair does not affect \(B\) since the two open rows at the middle are
+adjoints. We call \(V_n(z)^h v_g\) a cap of depth \(h\). Our two estimates are
+\begin{equation}\label{eq:13}
+ a_n=e^{-\sigma_g n}(1+O(e^{-cn})),\qquad
+ \|V_n(t)^h v_g\|\le e^{-\sigma_g n+o(n)}
+ \quad (\sqrt n/3\le h\le Cn).
+\end{equation}
+We first take even depths, with bounded rounding allowed. In addition, for even \(h\)
+proportional to \(n\), on any interval of length at least \(\beta n\) the vector
+in~\eqn{13} restricted to a wrong empirical label has norm at most \(e^{-\sigma_g
+n-c_\beta n}\). For this assertion \(c_\beta\) can be taken independent of the positive
+proportion \(h/n\) bounded above, with the starting \(n\) allowed to depend on that
+proportion. Specifically, \(J\) reads the parity and the two empirical mean heights on
+alternate sites, choosing the closest of the limiting pairs of means from
+Section~\ref{sec:4} in the observed checkerboard class, with a fixed tie rule. Use the
+background at the actual observation row, interchanging the two heights on odd steps. For
+the projection onto words misclassified on the chosen segment this gives
+\[
+ \|\ind_{\{J\ne g\}}P^h v_g\|\le e^{-\sigma_g n-c_\beta n}
+ \qquad (h\asymp n,\ 2\mid h).
+\]
+
+\paragraph{Rotation of the cylinder.} First consider \(z=1/2+iy\). Hermiticity and
+interchanging axes give the exact identity
+\begin{equation}\label{eq:14}
+ \|V_n(z)^h v_g\|^2=\Tr\big[(A_{2h}^* A_{2h})^{n/2}\big].
+\end{equation}
+All rows on the left have the same complex parameter after taking the adjoint. In the
+other direction the two endpoint profiles alternate, giving \(A_{2h}\) on one step and its
+adjoint on the next. Transposition in a diagonal preserves the normalized faces. The
+formula remains true with diagonal tests on the middle horizontal row, inserted as
+multiplication operators on the central site of successive open paths.
+
+For \(h\ge c\sqrt n\) and \(h\le Cn\),~\eqn{14} equals \(B_{bc}^{n/2}(1+O(ne^{-c_0
+h}+e^{-c_1 n}))\). To dispose of the number of eigenvalues, reserve an even circumference
+\(n_0\sim\eta n\) in the trace and bound that trace by~\eqn{14} and Section~\ref{sec:2} by
+a constant. After dividing by \(B^{n_0/2}\) this costs \(e^{O(\eta n)}\), absorbed by the
+gap in the other factors for sufficiently small \(\eta\).
+
+More explicitly, writing \(\lambda_1\ge\lambda_2\ge\cdots\) for the open squared singular values,
+\[
+ \sum_{j\ge2}(\lambda_j/B_{bc})^{n/2}
+ \le q^{(n-n_0)/2}B_{bc}^{-n_0/2}\Tr[(A_{2h}^*A_{2h})^{n_0/2}].
+\]
+For \(h\) a sufficiently large constant times \(n\) the periodic gap removes the
+complement with an error exponentially small even relative to \(B^{n/4}\). On the band the
+even power is \(I+O(e^{-cn})\), since \(R^2=I\) there by equivariant transport. Thus
+\(\|V_n(z)^h v_g\|=a_n(1+O(e^{-cn}))+O(q^h)\), proving the first part of~\eqn{13}. In
+particular \(\sigma_g\ge0\). The same proof works uniformly on \(0<x\le x_0\), since \(B\)
+extends to a positive value at zero.
+
+\paragraph{Concentration on the middle line.} We prove a deviation estimate in~\eqn{14}.
+Normalize the two open maps by the square root of their common leading squared singular
+value. A pair of successive maps is then a positive semidefinite contraction with a simple
+unit eigenvalue and second eigenvalue at most \(q'<1\). For a bounded real height function
+on either parity insert its exponential with coefficient \(s\) once per pair, centered at
+its expectation in the corresponding unit singular vector (left or right). The modified
+pair has norm at most \(1+C s^2\) for small real \(s\). In fact in the decomposition into
+the leading line and its orthogonal complement its four block norms are bounded by
+\(1+Cs^2,C|s|,C|s|,q'+C|s|\), by Taylor expansion. Centering removes the linear term on
+the first line. The norm of this symmetric two-by-two matrix of bounds is \(1+O(s^2)\)
+because \(1-q'>0\).
+
+Take an interval with a fixed positive fractional length and leave a fixed positive
+fraction free for the trace bound above. For a sum over \(k\) pairs the normalized
+exponential moment is at most \(C(1+Cs^2)^k\), by the trace bound on the reserved part.
+For deviation \(\tau>0\) the upper tail is bounded by \(C\exp(k(Cs^2-s\tau))\) for small
+positive \(s\). The opposite sign gives the lower tail, proving a bound \(Ce^{-cn}\) for
+any fixed positive deviation. The tested measure is the nonnegative squared modulus on the
+original row, even for \(y\ne0\). A whole row is handled by two halves. Constants for a
+fixed interval fraction are independent of the height \(2h\) in the prescribed range.
+
+\paragraph{Assignment of the open means.}
+To assign these open means take \(h\) even close to \(Kn\) with \(K\) fixed sufficiently
+large. The normalized output is exponentially close to \(\Pi v_g/a_n\). Every unit band
+vector has its empirical pairs concentrated near the finite list of limiting pairs. Indeed
+for \(\Omega_{g,n}\) the variance is \(O(1/n)\) by the summable two-site covariance from
+the locality estimate in Section~\ref{sec:3}, and the means converge uniformly by the same
+estimate. For a linear combination use Cauchy--Schwarz and the fixed dimension.
+
+The cap has a prescribed checkerboard class because the depth is even. The transport
+preserves the class as every local gate changes a height by an even amount. Within each
+class the list has a uniform positive minimum separation on \([0,x_0]\) by continuity,
+Section~\ref{sec:4} and the distinct pairs at zero. Choose disjoint balls of radius less
+than one quarter of this separation. If an open mean pair remained a fixed distance from
+the list, the cap and the band estimates would concentrate the same unit vector on
+disjoint events. Thus the distance to the list tends to zero uniformly. The exponential
+concentration from~\eqn{14} now puts the normalized projected vector in one label event up
+to exponential error. At \(y=0\) its mean varies continuously with \(x\) and tends to the
+pair \(g\) at zero. It must always select \(g\). The projection is independent of \(y\),
+so the same conclusion holds throughout the middle line.
+
+For any large even \(h\) compare the open means with circumference \(n'\) even near
+\(h/K\) to obtain the same assignment, since those means depend on \(h,y\) and not on
+circumference. This proves the claimed exponential restriction on the middle line.
+
+\paragraph{Interpolation with independent arguments.} On any compact interior substrip the
+unrestricted cap bound in~\eqn{13} holds for complex \(z\) as well. Split the \(h\) rows
+into \(k=\lceil C'\log n\rceil\) groups of nearly equal size. Give each group an
+independent argument. All groups commute, and if any argument is on the middle
+line,~\eqn{14} bounds the norm by \(e^{-\sigma_g n+o(n)}\) since that group can act first.
+The same trace estimate applies at depths \(\gg\log n\) with \(ne^{-c_0h}=o(1)\). On the
+entire polystrip the bound is \(1+o(1)\).
+
+For a scalar unit test apply the log-modulus maximum principle successively to each
+variable in its half strip. The harmonic weight of never meeting the middle is at most
+\((1-\alpha)^k\) where \(\alpha>0\) is the minimum middle-line harmonic weight. Upon
+setting all arguments equal, if \(p_k\) denotes the missed harmonic mass, we obtain
+\[
+ \log\|V_n(z)^h v_g\|
+ \le (1-p_k)(-\sigma_g n+o(1))+o(1),\qquad
+ 0\le p_k\le(1-\alpha)^k.
+\]
+The \(o(1)\) here follows from the relative estimate in~\eqn{14} for a single group and
+the full-strip bound for the other powers. Taking \(C'\) large enough that \(np_k=o(1)\)
+gives the unrestricted bound even with an additive \(o(1)\) in its exponent.
+
+To impose the wrong-label projector, use this bound on an interior line beyond the desired
+real point and use the exponential gain just proved on the middle line. Three-lines gives
+the asserted gain at the desired point. Its rate is bounded below by the middle-line rate
+times a fixed harmonic mass, up to an arbitrarily small loss. This explains why the rate
+for fixed \(\beta\) can be chosen independently of the positive depth fraction. This use
+of independent arguments avoids multiplying the surface rate by a harmonic weight.
+
+\paragraph{The resulting basis.}
+For \(h\asymp n\) one also has
+\begin{equation}\label{eq:15}
+ P^h v_g=a_n(u_{g,n}+O(e^{-cn})),\qquad
+ u_{g,n}=\Pi v_g/a_n
+\end{equation}
+at even depths, by applying~\eqn{13} halfway and then the gap. The same holds for the
+transpose. In particular \(u_{g,n}\) is exponentially close to a nonnegative unit vector,
+and different labels have exponentially small overlaps by the row tests. If \(U\) has
+columns \(u_{g,n}\), replace it by \(U(U^TU)^{-1/2}\) and continue to write \(u_{g,n}\)
+for the columns. This changes it by exponentially little and respects shifts and
+reflections.
+
+Each resulting column agrees up to sign and rapid norm error with \(\Omega_{g,n}\). Indeed
+the latter have rapid probabilities of fixed deviations of the empirical pair. To see
+this, split the interval into progressions of spacing comparable to \(\sqrt n\) and
+truncate the conjugated measurement operators at one quarter of this spacing. For the
+product of local characteristic functions at fixed real Fourier arguments the error is
+rapid by telescoping, and the truncated tests are independent in the starting product
+state.
+
+Equivalently for any fixed even moment of the centered average on a progression expand it
+into products. The truncated disjoint sites give zero for singleton centered indices,
+leaving \(O_k(n^{-k/2})\) for moment \(2k\) up to rapid errors. Split at the cyclic seam
+if needed. Arbitrary \(k\) and a union bound give the assertion. Testing the
+orthonormalized basis against these same projectors proves the agreement.
+Indeed, if \(g'\ne g\), insert the two complementary label projections in \(\langle
+u_{g',n},\Omega_{g,n}\rangle\). Each term is rapid by one of the two concentration
+estimates. Since the two families span the same fixed-dimensional space, the claim
+follows.
+
+\section{Plane limits and a boundary tensor estimate}\label{sec:6}
+
+To pass from tori to squares we will estimate a centered observable as a function of all
+perimeter heights at once. This keeps the estimate available both for prescribing the
+boundary and for testing events determined by the perimeter. Boundary words of a square
+are kept as indices, including a copy of each corner on both incident edges, with
+inconsistent copies assigned zero. For side \(m\) write
+\[
+ F_m(f)(\omega)=\sum_{\substack{h\text{ inside}\\ h|_{\partial\Lambda_m}=\omega}}
+                f(h)\prod_{\square\subset\Lambda_m}G_t(h|_\square),
+ \qquad D_m=\|F_m(1)\|_2.
+\]
+Here \(\omega\) is the list of four side words. For complex arguments the same notation
+uses \(G_z\), with \(z\) indicated when needed. All tensor norms in this section are
+Euclidean unless specified. A contraction against four separate unit vectors is called a
+product test.
+
+\subsection{Phase tests on tori}\label{sub:6.1}
+
+For \(z\) in a fixed closed interior substrip, a gap of \(d\) rows in a trace on a
+torus of comparable even periods can be replaced by
+\begin{equation}\label{eq:16}
+ V_n(z)^d=\sum_{g\in\mathcal G}u_{g+d,n}u_{g,n}^T+O_1(n^C q^d+e^{-cn}),
+\end{equation}
+for \(C_0\log n\le d\le C_1n\), where \(g+d\) means translation by \(d\) rows and \(O_1\)
+denotes a trace-norm error. This is~\eqn{7} and the band estimate. An event on a row
+window at real \(t\) has matrix dominated entrywise by the unrestricted product, hence
+bounded norm. A product of a fixed number of individual site projections or whole-row
+diagonal tests on separate rows has bounded norm also at complex arguments by
+Section~\ref{sec:2}. The torus normalization at real \(t\) is \(2(r-2)+O(e^{-cn})\).
+
+At real \(t\), with exponentially high probability every row and column test on segments
+of a prescribed positive fractional length reads a common background in plane coordinates,
+with empirical means within any prescribed small tolerance. For one row this is~\eqn{16}
+and Section~\ref{sec:5}.
+
+For two consecutive rows the wrong pairing is exponentially small since \(P
+u_g=u_{g+1}+O(e^{-cn})\), and these vectors can be replaced by nonnegative vectors
+supported on the corresponding tests at exponential cost. For instance, with row
+projections \(J_g\) onto the indicated labels and \(g'\ne g+1\), the pairing \(\langle
+u_{g'},J_{g'} P J_g u_g\rangle\) is exponentially small by those replacements and the
+shift estimate. Positivity bounds the absolute value of any further restricted pairing of
+the nonnegative replacements by the unrestricted one.
+
+Sum over all rows, and apply the same argument after transposition of the lattice. The two
+resulting labels agree by averaging heights over the two checkerboard classes of the
+torus. Use tolerances smaller than one quarter of the separation of the pairs of means in
+that checkerboard class. This works with any polynomial number of specified segments. The
+one-row projection in the trace in~\eqn{16} has one diagonal entry \(1+O(e^{-cn})\) and
+all others exponentially small. Each label therefore has probability
+\(1/(2(r-2))+O(e^{-cn})\).
+
+\paragraph{Limits of local expectations.}
+Let \(V_{n,f}(z)\) be the insertion of a fixed local \(f\) across a window of \(d\) rows,
+with the bottom row taken as coordinate zero. Define
+\[
+ c_{g,n}(z)=u_{g+d,n}^T V_{n,f}(z)u_{g,n}.
+\]
+For a translated window the labels include the translation of the bottom row and of the
+horizontal origin. Expand \(f\) in products of site indicators. The resulting matrix
+elements are bounded and holomorphic in the interior of the strip, with the bound
+extending to its edges, uniformly for large \(n\). For real \(t\) they are exponentially
+close to the torus expectation conditioned on label \(g\), by inserting a distant row
+projector and using~\eqn{16} on both gaps together with the row tests.
+
+For two comparable tori of the same horizontal period the same \(c_{g,n}(t)\) approximates
+both conditional expectations. Changing the horizontal period while retaining the vertical
+period gives the identical comparison with column labels, since the two ways of reading
+\(g\) agree except on an exponentially small event. Thus the difference between comparable
+sizes is exponentially small in the smaller period. Doubling and summing, then comparing
+comparable sizes, proves exponential convergence to limits \(\mu_g(f)\) independent of the
+sequence.
+
+These consistent probabilities give DLR laws since a distant label test can be kept
+outside any fixed specification. Both diagonal translations preserve the labels, so the
+limiting laws have both diagonal periods. A one-row test has matrix element in \(u_{g,n}\)
+alone. Replacing that vector by the signed \(\Omega_{g,n}\) and taking the limit gives the
+single-site law of Theorem~A by Sections~\ref{sec:3}--\ref{sec:5}.
+
+\paragraph{Separated windows and complex parameters.}
+We will use the following additional consequence. For two fixed windows separated
+horizontally by a positive fraction of the circumference, with the complementary gap also
+of positive fractional length, their conditional joint moment factors to exponential
+accuracy. Use~\eqn{16} in the horizontal direction with a distant column label in one gap.
+
+Matrix elements between incompatible labels of a restricted window are exponentially
+small. To see this, take absolute values, use the nonnegative replacements for \(u\) and
+bound by the unrestricted product, whose matrix elements between incompatible labels are
+exponentially small. The same bound applies to a window consisting of two separated pieces
+in the same band of rows. In particular its vertical compression is diagonal up to the
+prescribed row shift and exponentially small error, and its diagonal entries factor for
+the separated pieces.
+
+These estimates hold on a real interval about \(1/2\) with uniform constants, since the
+gap is uniform there and the band and its label tests do not depend on \(t\).
+
+They extend to \(1/2+iy\), \(|y|\le1\), for these bounded analytic matrix elements and
+their differences of products, with possibly smaller exponential rates. Indeed, take a
+rectangle interior to the strip containing \(1/2+i[-1,1]\) and slit it along a smaller
+real interval about \(1/2\). For any one of these differences \(H\), the maximum principle
+gives
+\[
+ |H(z)|\le C\exp\big(-c n\,\omega_z(\text{slit})\big)
+\]
+in terms of harmonic measure in the slit rectangle. The harmonic measure of the slit is
+bounded below on the indicated compact set, using continuity up to an interior point of
+the slit. This argument uses no positivity at complex parameter.
+
+\subsection{An estimate with all exterior indices retained}\label{sub:6.2}
+
+\begin{proposition}[A signed boundary estimate]\label{prop:tensor}
+Fix \(t,x\) and a bounded local observable \(f\), allowing its position to vary.
+In a square of side \(m\) place the empirical label \(J\) on a horizontal segment of
+length at least \(\beta m\). Suppose the segment and the window are at distances at least
+\(\delta m\) from the boundary and their vertical separation is at least \(\delta m\), for
+fixed \(\beta,\delta>0\). Then
+\begin{equation}\label{eq:17}
+ D_m\le C m^C,\qquad
+ \left\|F_m\left(f-\sum_g \mu_g(f)\ind_{J=g}\right)\right\|_2
+ \le Ce^{-cm}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first assertion controls the cost of passing from four separate side tests to a
+Euclidean norm on the full perimeter. We establish this passage before proving
+cancellation.
+
+\paragraph{Extension of fixed words.}
+We use the following elementary fact repeatedly. On prescribed sites \(D\), suppose the
+heights have the correct checkerboard parity and satisfy \(|h_y-h_{y'}|\le\|y-y'\|_1\).
+Let \(H(x)\) be the greatest allowed height of the required parity at \(x\). Then
+\[
+ \widetilde h(x)=\min\left\{H(x),\ \min_{y\in D}(h_y+\|x-y\|_1)\right\}
+\]
+agrees with the data, is \(1\)-Lipschitz, and has the required parity. It is thus legal.
+In particular for a rectangle, points on adjacent sides can be compared through the common
+corner, and points on opposite sides need no further check if their distance is at least
+\(r\). We refer to this formula as the cone extension.
+
+\paragraph{A frame of logarithmic thickness.}
+For a bounded insertion supported away from the frame, expand a frame of thickness
+\(h=\lceil A\log(m+2)\rceil\) as four long strips and four corner squares.
+
+For a strip with short ends fixed the matrix from inner to outer side has Hilbert--Schmidt
+norm \(e^{O(h)}\). To see this, close its long rows with a fixed number \(k\ge r\) of
+extra columns, chosen for even circumference. Prescribe deterministic connecting paths for
+the two long sides in these columns. The two fixed short ends and connecting paths can be
+filled by using \(h\ge r\), the same parity, and the fact that distances between adjacent
+sides through their common corner are Manhattan distances. Apply the cone extension to the
+added rectangle. Each completed long boundary word determines its original segment, so the
+embeddings of the two long-word index sets are injective. The added faces cost at most
+\(e^{O(h)}\) in either direction. By positivity the strip matrix is bounded entrywise by
+\(e^{O(h)}\) times the resulting periodic submatrix. Its Hilbert--Schmidt norm is
+therefore bounded using~\eqn{7} and the trace norm of the full periodic matrix.
+
+Each fixed-boundary corner square costs a bounded factor by Section~\ref{sec:1}. There are
+\(e^{O(h)}\) short words. Consequently the tensor admits a sum of products of unit side
+vectors with sum of absolute coefficients at most
+\begin{equation}\label{eq:18}
+ e^{O(h)}\|f\|_\infty D_{m-2h}.
+\end{equation}
+Indeed expand at each inner boundary assignment, absorb the four column norms into the
+coefficients, and use Cauchy--Schwarz with the four Hilbert--Schmidt norms. More
+explicitly, if \(L_j\) are the four strip matrices then, for fixed short words, the
+coefficient sum is at most
+\[
+ C\|f\|_\infty D_{m-2h}\prod_{j=1}^4\|L_j\|_{\hs}.
+\]
+The restriction to consistent inner corners can only decrease the sum of products of
+squared column norms. Pair the decomposition of the unrestricted tensor with \(F_m(1)\)
+itself, using the bounded product-test norm from Section~\ref{sec:1} on one side. Then
+\(D_m^2\le e^{O(h)}D_{m-2h}\), proving the polynomial bound by induction. This proof also
+applies to rectangles of comparable sizes and odd side lengths.
+
+\paragraph{Cancellation on a reflected cylinder.}
+For the second assertion of~\eqn{17} first use \(c_{g,2m}(z)\) in place of \(\mu_g(f)\).
+Product tests of this difference are bounded on the strip by Section~\ref{sec:1}. On the
+middle line use Cauchy--Schwarz over the left and right words, leaving the top and bottom
+tests fixed. More precisely, if \(H_z\) denotes the signed tensor with these coefficients
+and \(a,b\) are the top and bottom unit tests, every squared product test with these two
+factors is bounded by
+\[
+ \sum_{\ell,r'}\left|\sum_{p,q}a_p b_q H_z(p,r',q,\ell)\right|^2.
+\]
+The sum identifies the left and right words with those of a conjugated, reflected copy.
+This is a horizontal cylinder of circumference \(2m\). Reflection converts the conjugated
+face back to \(G_z\).
+
+The doubled top and bottom tests have norm at most one, by copying endpoint heights. The
+two label segments lie on one row and the two local windows in one band of rows.
+Apply~\eqn{16} in the free gaps. The compression of the two label tests selects the same
+\(g\) up to exponential errors since the basis is independent of \(z\). The compression of
+the two local windows factors by Section~\ref{sub:6.1}, with the reflected matrix element
+equal to the conjugate by reflection symmetry of the basis.
+
+For example, let \(c=c_{g,2m}(z)\) and let \(f\) be real. On label \(g\) the four terms
+are \(c\bar c\), \(-c\bar c\), \(-\bar c c\) and \(c\bar c\), up to exponentially small
+errors. Here the reflected observable uses the reflected site coordinates, and conjugation
+of \(z\) on the middle line is exactly \(1-z\). Tests on the two segments occupy disjoint
+sets of sites and both identify the same plane label, since reflection through a lattice
+site preserves both sublattices.
+
+The cancellation takes place before pairing with the two arbitrary doubled boundary
+vectors, so every product test is exponentially small on the middle interval. The
+log-modulus maximum principle in either half strip gives an exponential bound at \(t\).
+
+At real \(t\) we can replace the coefficients by their limits. The insertion is uniformly
+bounded. By~\eqn{18} and the first assertion of~\eqn{17}, its decomposition has polynomial
+coefficient sum. Pair this decomposition with the signed tensor itself. Its squared
+Euclidean norm is at most a polynomial times the largest absolute product test,
+giving~\eqn{17} after decreasing \(c\).
+\end{proof}
+
+\section{The four sides of a pinned square}\label{sec:7}
+
+An absolute exponential bound on the signed inner tensor will be useful only after we
+recover the common surface factor of the numerator and denominator. We use a thin frame to
+recover this factor and a second, thicker frame to read the phase. Write \(Z_n^g\) for the
+sum with every perimeter height prescribed by \(g\), using \(G_t\). For even \(n\),
+\begin{equation}\label{eq:19}
+ Z_n^g=\exp(-4\sigma_g n+o(n)).
+\end{equation}
+The same estimate holds for bounded changes of the sides.
+
+\paragraph{Upper bound with a thin frame.}
+Take a frame of thickness \(w=4\lceil\sqrt n/4\rceil\) and inner side \(m=n-2w\). For a
+long strip with prescribed outer side and fixed ends its vector on the inner side has norm
+at most \(\exp(-\sigma_g m+o(n))\). Close by a bounded number of columns as in
+Section~\ref{sub:6.2}, extending the outer pin exactly and using~\eqn{13} on the cylinder.
+Either orientation uses \(t\) or \(1-t\). Endpoint choices and corner costs are
+\(e^{O(w)}\). The side vectors act on independent sets of indices of the inner tensor,
+with consistent corner copies enforced by that tensor. The polynomial bound in~\eqn{17}
+now proves the upper bound. This argument also bounds in absolute value an inserted sum by
+\begin{equation}\label{eq:20}
+ \exp(-4\sigma_g n+o(n))\,\|F_m(f)\|_2 .
+\end{equation}
+
+\paragraph{Four interval tests for the lower bound.}
+Use the square contraction of Section~\ref{sec:4} in the background at the inner corners.
+Since \(Z_m(t)\to1\), there is a finite list of labels with positive limiting singular
+values such that the sum restricted to this list at all four corners has modulus bounded
+below independently of \(m\). Indeed at either edge of the strip the effect of restricting
+any one index to a tail is bounded by the square root of the squared mass of that tail,
+and interpolation preserves it. Thus for some four labels with \(d_i,d_j,d_k,d_l\ge c>0\),
+the product test of \(F_m(1)\) with their four interval vectors has modulus at least
+\(c'>0\). Since the physical tensor has nonnegative entries, replacing the four vectors by
+their componentwise absolute values retains this lower bound. We keep the recorded
+endpoint heights.
+
+\paragraph{Comparison with longer cylinders.}
+For each side take a cyclic cap with circumference \(M=m+2h\) where \(h\) is even of order
+\(\sqrt n\), and depth \(w\), with the prescribed alternating word as input. The extra
+\(2h\) edges allow comparison of the entire central interval with its law on a longer
+circle. Write \(P_M\) for the row in the appropriate orientation. Then \(P_M^w v_g/a_M\)
+agrees with a signed \(\Omega_{g,M}\) up to rapid error. In detail, the group
+interpolation in~\eqn{13} with \(k=C\log M\) gives \(\|P_M^{w/2}v_g\|/a_M\le 1+o(1)\) by
+choosing \(C\) so the missed harmonic mass times \(M\) tends to zero. The middle-line
+error from~\eqn{14} tends to zero even at the reduced depth. The gap on the remaining
+steps gives \(O(e^{-c w})\) on the complement. The band part differs from \(\Pi v_g/a_M\)
+by \(O(e^{-cM})\) after normalization. The basis comparison following~\eqn{15} then
+applies.
+
+Square each coordinate of the normalized cap, sum out the heights off the central \(m\)
+edges and take the coordinatewise square root. The resulting nonnegative vector has norm
+\(1+o(1)\). It dominates \(d_i d_j|\phi_{ij}|\) at the indicated endpoints up to a vector
+of norm \(o(1)\). Indeed, on a circle of length \(4m\), recording the endpoint
+heights leaves the diagonal marginal unchanged. Tracing the other three intervals
+gives a mixture of the squared interval vectors with weights \(d_i^2d_j^2\), up to
+rapid error in variation.
+
+The same interval on the circle of length \(M\) has a neighborhood of radius \(\lfloor
+h/2\rfloor\) identical to that on the larger circle, including the initial word. Applying
+the long-block locality estimate in Section~\ref{sec:3} to arbitrary diagonal tests of
+norm at most one bounds the difference of marginals in variation by
+\(C_k(1+m)^2(1+h)^{-k}\) for every \(k\). Taking square roots costs at most the square
+root of the \(\ell^1\) error in Euclidean norm. The product-test bound in
+Section~\ref{sec:1} lets us make all four replacements with error \(o(1)\).
+
+More explicitly, write \(R(\omega,\nu)\) for the nonnegative cap entry with inner word
+\(\omega\) on the \(m\) edges and \(\nu\) on the others. Let \(S(\omega)\) be the open
+physical strip sum with the prescribed outer side and both short ends summed. The
+inequalities used for each of the four sides are
+\[
+ d_i d_j|\phi_{ij}(\omega)|-e(\omega)
+ \le a_M^{-1}\Big(\sum_\nu R(\omega,\nu)^2\Big)^{1/2}
+ \le a_M^{-1}\sum_\nu R(\omega,\nu)
+ \le a_M^{-1}e^{O(w+h)}S(\omega),
+\]
+where \(e\ge0\) has norm \(o(1)\) and the interval vector is extended by zero to
+incompatible endpoints. For the lower comparison one can replace the first term by its
+positive part. The product-test estimate controls the change by expanding one altered side
+at a time.
+
+For the last inequality remove the \(2h\) extra columns. Their contribution is at most
+\(e^{O(w+h)}\) times that of the retained strip. Indeed, fix their two short seams and
+their remaining boundary words, and bound the partition sum on the removed rectangle by
+the product-test bound. There are at most \((r-1)^{O(w+h)}\) such words. What remains is a
+physical strip with both short ends summed. Hence the contraction with the four physical
+strips is at least \(c'' a_M^4 e^{-O(w+h)}\).
+
+\paragraph{Filling the four corners.} At each unfilled corner the two short words meet at
+the prescribed inner vertex and the two remaining sides are flat pins. Adjacent-side
+distances go through the common corner, and opposite-side distances are at least \(w\).
+Thus the four words are compatible. Their fixed-boundary partition sum is at least
+\(e^{-O(w)}\).
+
+To prove it, put an even square torus of side \(w-O(r)\) inside, cut it open and use the
+cone extension in a collar of width at least \(r\). Cutting loses at most exponentially
+many preimages in the perimeter and changes only \(O(w)\) face factors. A fixed
+checkerboard sector of the torus has normalization bounded below by~\eqn{16}, or by
+shifting the torus one step to exchange sectors. Together these estimates give
+\[
+ Z_n^g\ge c''a_M^4 e^{-O(w+h)}
+ =\exp\big(-4\sigma_g n-o(n)\big).
+\]
+This proves~\eqn{19} for even squares.
+
+For bounded changes in the side lengths, including odd side lengths, use the same even
+inner square and adjust the four depths by bounded amounts. If a cap has odd depth, append
+one row to the even-depth estimate, using the shift on the band and changing the inner
+label accordingly. Short-end closures still have the same parity along opposite ends
+because the inner side is even. The corner rectangles have side lengths differing by
+bounded amounts, to which the same collar proof applies.
+
+\paragraph{Reading the phase and removing the frame.}
+Take a row segment of length at least \(n/3\) in the middle of the horizontal span at even
+depth \(d\sim\delta n\) from the top, with \(\delta>0\) small. Read the label in plane
+coordinates. The probability that this label differs from \(g\) is exponentially small in
+the pinned square. To see this, use the upper-bound frame argument with thickness \(d\)
+instead of \(w\). On the top strip use the restricted estimate after~\eqn{13} with a fixed
+segment fraction, and on the other three strips use the unrestricted bound. The four
+closing seams, all short-word counts and replacing \(n-2d\) by \(n\) cost at most
+\(e^{Cd}\) with \(C\) independent of small \(\delta\). The inner tensor costs a
+polynomial. Using~\eqn{19}, the probability of a wrong label is bounded by
+\[
+ \exp\big(-c_\beta (n-2d)+Cd+o(n)\big).
+\]
+Here \(c_\beta\) is independent of small fixed \(\delta\) by the interpolation in
+Section~\ref{sec:5}. Choose \(\delta\) small enough to retain exponential decay.
+
+Finally use~\eqn{20} with the thin frame and the signed insertion in~\eqn{17}, with the
+just-chosen segment. After division by~\eqn{19} the error is exponentially small, and the
+label selects \(g\). Explicitly, for an observable \(f\) on the test window these two
+estimates give
+\[
+ \left|\mathbb E_{n,g}f-\sum_{g'}\mu_{g'}(f)\mathbb P_{n,g}(J=g')\right|
+ \le Ce^{-cn},\qquad \mathbb P_{n,g}(J\ne g)\le Ce^{-cn}.
+\]
+Use a side away from the test window and take \(\delta\) less than half its fractional
+clearance. The window and the segment then satisfy~\eqn{17} inside the thin frame. The
+finitely many pattern indicators on a fixed window give the total variation assertion of
+Theorem~A. For odd \(n\) use the even inner square with bounded depth adjustments as
+above, keeping the depth on the observation side even.
+
+The inner square has now been removed. Return to the notation \(m\) for the independent
+even path cutoff. Combining the one-site estimate at \(v\) with~\eqn{12} gives
+\begin{equation}\label{eq:21}
+ \left\|\mathcal L_{n,g}(h_v)-\frac{(E_a X_m(a,b,c;x^2))_a}{\sum_a E_a X_m(a,b,c;x^2)}\right\|_{\TV}
+ \le C e^{-\gamma n}+ C_x x^{m+1}/(1-x).
+\end{equation}
+The constants can be maximized over the finitely many backgrounds for fixed parameters.
+This proves Theorem~A.
+
+\section{Periodic measures and extremality}\label{sec:8}
+
+\subsection{Periodic exhaustion}
+Fix \(f\) near the center of a square and use a segment at a fixed fractional depth as
+in~\eqn{17}. The signed observable and its exceptional perimeter event are
+\[
+ H=f-\sum_g\mu_g(f)\ind_{\{J=g\}},\qquad
+ A_m=\{\omega: |F_m(H)(\omega)|>\eta F_m(1)(\omega)\},
+\]
+where \(\eta>0\). Set the conditional expectation to zero on boundary data of zero weight.
+The event says that the conditional expectation of \(H\) has modulus greater than
+\(\eta\). Since \(\ind_{A_m} F_m(1)\le |F_m(H)|/\eta\) entrywise, its tensor has norm at
+most \(Ce^{-cm}/\eta\).
+
+Tile a square of side \(km\) by \(k^2\) such squares, fixing any admissible outer
+perimeter. For restrictions on any specified \(j\) tiles the partition sum is at most
+\[
+ e^{O(km)}(Cm^C)^{k^2}(C_\eta e^{-cm})^j.
+\]
+Group black and white tiles and apply Cauchy--Schwarz once on all shared words. Each
+shared word occurs once in a tensor of each color. The sum of the product of squared
+entries for either color is bounded by the product of the squared norms. Corner copies
+enforce equality, and the fixed exterior indices can only decrease those sums. The
+unrestricted sum is at least \(e^{-O(km)}\) by the same torus collar argument as in
+Section~\ref{sec:7}.
+
+If a periodic law had probability at least \(\alpha>0\) of the perimeter event along
+arbitrarily large \(m\) divisible by its periods, the expected fraction of such tiles
+would be at least \(\alpha\). In particular the probability of at least \(\alpha k^2/2\)
+exceptional tiles would be at least \(\alpha/2\). But after division by the unrestricted
+sum, a union bound over at most \(2^{k^2}\) sets of tiles gives the upper bound
+\[
+ \exp\big(O(km)+k^2\log(2Cm^C)
+       +(\alpha k^2/2)(\log C_\eta-cm)\big).
+\]
+This tends to zero by first fixing a sufficiently large \(m\) and then sending \(k\) to infinity.
+
+Thus, centering the tiles with a common alignment, \(\nu(A_m)\to0\) along multiples of the
+periods of any periodic law \(\nu\). By DLR,
+\[
+ \left|\nu(f)-\sum_g\nu(J=g)\mu_g(f)\right|
+ \le\eta+2\|f\|_\infty \nu(A_m).
+\]
+The same label can be used for a fixed finite list of local tests. Sending first \(m\) to
+infinity and then \(\eta\) to zero gives simultaneous approximation by mixtures. Taking a
+subsequence in the finite simplex and increasing the test lists proves periodic
+exhaustion.
+
+\subsection{Tail triviality of each ordered law}
+For extremality, first note that in \(\mu_g\) long row segments select \(g\) with
+probability tending to one. For example the one-row laws are the limits of the diagonal
+laws of \(u_{g,n}\), hence of \(\Omega_{g,n}\), with summable covariances by locality. The
+variance of each empirical mean on a segment of length \(l\) is \(O(1/l)\). Along dyadic
+lengths the deviation probabilities are summable. The almost sure limiting label therefore
+identifies \(g\), giving disjoint events of full measure in the respective laws and
+uniqueness of the mixture coefficients.
+
+The equal mixture \(\nu_*=\sum_g\mu_g/(2(r-2))\) gives the perimeter event probability
+\(O_\eta(e^{-cm})\). Indeed tile a torus of side \(4m\) by 16 squares and apply the same
+norm bound with one event. Its central box law differs from the plane mixture by
+exponentially little even for a varying event on that square. To verify the comparison,
+change one period at a time. For a fixed horizontal period, the numerator for the event is
+the trace of a matrix across the observed rows times the transfer across the unused rows.
+Replacing that transfer by~\eqn{16} in trace norm leaves the same main term for both even
+vertical periods. Interchange axes to change the horizontal period. The observed matrix
+for any event is dominated by the unrestricted positive product and has bounded norm.
+Double the sizes and sum the exponential errors. The limit for the event at each fixed
+\(m\) is its probability in \(\nu_*\) by Section~\ref{sub:6.1}. Positivity therefore gives
+the same exponential perimeter bound in each \(\mu_g\), up to a fixed factor.
+
+Let \(\mathcal E_m\) be the exterior of the free sites, including the perimeter.
+By~\eqn{17}, the perimeter estimate and the label law,
+\[
+ \|\mathbb E_{\mu_g}[f\mid\mathcal E_m]-\mu_g(f)\|_1
+ \le \eta+2\|f\|_\infty
+       \big(\mu_g(A_m)+\mu_g(J\ne g)\big).
+\]
+The right side tends to zero on sending \(m\) to infinity followed by \(\eta\downarrow0\).
+
+Integration against an arbitrary tail event proves its independence of the cylinder
+algebra, hence tail triviality. For a decomposition \(\mu_g=a\nu_1+(1-a)\nu_2\) into DLR
+laws with \(0<a<1\), the same conditional kernel is valid under both components. Their
+bounded densities relative to \(\mu_g\) transfer the \(L^1\) convergence to each
+component, so both agree with \(\mu_g\) on every local test. This proves extremality in
+the full simplex and completes Theorem~B.
+
+\section{Arbitrary exteriors}\label{sec:9}
+
+It remains to exclude extremal Gibbs measures lacking a period. A law with trivial tail
+and a distinct translate would give asymptotically disjoint predictions on distant square
+perimeters. We show that both distributions must retain a common part along a sequence of
+radii. We adapt the annulus argument of~\cite{PW}. For the path alphabet we must preserve
+the checkerboard class while moving a row and complete four pairs of displaced endpoints
+at bounded cost.
+
+\subsection{Moving one observation row}\label{sub:9.1}
+
+\begin{lemma}[Displacing a row]\label{lem:move}
+Let the even circumference \(n\) tend to infinity.
+For either \(P=V_n(t)\) or its transpose and either orientation \(R\) of the shift, there
+is a fixed even \(m>2r+4\) such that for entrywise nonnegative vectors \(u,v\) of
+uniformly bounded Euclidean norm,
+\begin{equation}\label{eq:22}
+ u^T P^m v\to0\quad\Longrightarrow\quad
+ u^T P^{m+1}R v\to0,\qquad
+ u^T P^{m-1}R^{-1} v\to0 .
+\end{equation}
+All operators may be tensored with the same identity of arbitrary finite dimension.
+\end{lemma}
+\begin{proof}
+Choose the argument \(t\) or \(1-t\) representing \(P\). Use \(U(z)=V_n(z)V_n(0)^{-1}\) or
+\(V_n(1-z)V_n(1)^{-1}\), choosing the endpoint so that at the appropriate interior point
+\(U=PR\). In either case write \(s_*\) for the argument with \(U(s_*)=PR\). Both choices
+start at \(I\). Equation~\eqn{6} gives \(U(z)U(-z)^T=I+O(e^{-cn})\) on a fixed disk.
+
+\paragraph{Analytic control across zero.}
+For some fixed positive integer \(\ell\) both \(P^\ell U(z)\) and \(P^\ell U(z)^T\) are
+bounded and holomorphic in a neighborhood of the segment from zero to the chosen point. To
+check the part across zero, use a common eigenline. Inside the strip
+\(g(z)=\log(2/|v(z)|)\) for a normalized eigenvalue is nonnegative superharmonic for large
+\(n\).
+
+In this estimate denote the argument of \(P\) by \(\tau\in\{t,1-t\}\). When \(v(\tau)=0\)
+the regularizing power already kills the eigenline. Otherwise map the strip conformally to
+the disk taking \(\tau\) to zero. Circular means are at most \(g(\tau)\), so the integral
+in the strip side of a small disk about the endpoint is \(O(g(\tau))\) (the conformal
+derivative is bounded below there).
+
+The collar product identity bounds the integral of \(|\log|v||\) in the full disk by
+\(C(1+g(\tau))\). The function \(\log|v|\) is harmonic there, so the mean-value estimate
+on a smaller disk gives the same bound pointwise. In particular, on the smaller disk
+\(|v(z)|\le C(2/|v(\tau)|)^C\), and a sufficiently large fixed power of \(|v(\tau)|\)
+absorbs this bound. Choosing the other shift endpoint uses the same estimate reflected
+across the middle line. For the transpose the endpoint is interchanged. Apply the same
+superharmonic estimate at that endpoint with the physical point unchanged. Periodic
+normality gives the operator bounds.
+
+\paragraph{Positivity across the shift.} For real \(z\) close enough to zero the two
+regularized products are entrywise nonnegative, uniformly in circumference. Here is the
+required extension of positivity across the shift. Increase \(\ell\) to exceed \(2r+4\).
+Put the extra row next to the bottom word and include the inverse shift by relabeling that
+word. Contract the product horizontally on the strip of fixed height.
+
+For a bottom word \(h\) take the convention \((V_n(0)h)_{j+1}=h_j\) for the induced
+permutation of paths. At \(W_0\) read from left to right. The bottom height at column
+\(j\) after the inverse shift is \(h_{j+1}\). Equality of NE and SW forces the last
+intermediate height at output column \(j+1\) to be \(h_{j+1}\). At \(W_1\) read from right
+to left. Equality of NW and SE forces the corresponding height at column \(j-1\) to be
+\(h_{j-1}\).
+
+Use all legal vertical column states, with the two external words fixed. Call a state good
+when the forced coordinate equals the height of the original word there. For incompatible
+checkerboard parities the entry is identically zero. Otherwise the good sets are nonempty.
+
+At zero a block of \(r\) to \(2r\) column steps has only good output columns and is
+strictly positive from every good input to every good output. Indeed the ordinary part has
+the given top, the original bottom word recovered by the special row, and the two good
+vertical words. These data extend by the cone rule since both dimensions are at least
+\(r\). The special row is forced and has unit weight. Other input rows are nonnegative.
+
+At each cut choose a good state \(o\) and change to the following basis of row vectors.
+\[
+ e_o-\eta\sum_{j\ \mathrm{bad}}e_j,\qquad
+ e_i\ (i\ \mathrm{good}, i\ne o),\qquad e_j+e_o\ (j\ \mathrm{bad}).
+\]
+For a common small \(\eta>0\), each basis vector has output strictly positive on every
+good state and zero elsewhere, by finiteness of block types. Such outputs have strictly
+positive coordinates in the new basis, since \(e_o\) is the sum of the first vector and
+\(\eta\) times the last group, divided by \(1+\eta\,\#\{j:\,j\text{ bad}\}\).
+
+Continuity preserves strict positivity for a common neighborhood. Partition a long cycle
+into these block lengths. The basis changes cancel in the trace. Transposition of the
+extra row just exchanges the two shift endpoints and the preceding argument applies.
+
+\paragraph{Separating the two arguments.}
+Set \(m=2\ell\) and suppose \(u^TP^mv\to0\). Use
+\[
+ a(z)=(P^\ell U(z))^Tu,\qquad b(z)=P^\ell U(-z)^T v .
+\]
+Both vectors have bounded norms on a fixed disk, and have nonnegative entries near zero on
+the real axis. By commutation and the collar estimate,
+\[
+ a(s)^T b(s)=u^T P^m U(s)U(-s)^T v=u^TP^m v+O(e^{-cn})\to0
+\]
+for every sufficiently small real \(s\).
+
+Then \(a(s)^Tb(t')\to0\) also for separate small real arguments. Indeed, for coordinate
+\(\nu\) put
+\[
+ t_\nu=\int_0^{2\pi}
+ \left(|a_\nu(\rho e^{i\theta})|^2+|b_\nu(\rho e^{i\theta})|^2\right)
+ \frac{d\theta}{2\pi}
+\]
+on a fixed interior circle. Give the pair \((a_\nu,b_\nu)/\sqrt{t_\nu}\) mass \(t_\nu\),
+omitting zero pairs. The total mass is bounded, and the normalized analytic pairs have
+compact closure on a smaller disk by Cauchy's formula. Every subsequential weak limit is
+supported on pairs whose product vanishes on the rational points of a real interval by
+nonnegativity. The identity theorem forces one member of each limiting pair to vanish
+identically. Integrating the product of the two evaluations at separate points proves the
+assertion.
+
+Set one argument to zero. The functions \(a(z)^Tb(0)\) and \(a(0)^Tb(-z)\) are bounded
+analytic on the regularized neighborhood of \([0,s_*]\). Every subsequential analytic
+limit vanishes near zero, hence at \(s_*\). This gives \(u^TP^mWv\to0\) and
+\(u^TP^mW^Tv\to0\) for \(W=PR\). Absorbing these nonnegative factors in the test vector
+gives the same conclusion for any fixed polynomial in them.
+
+To remove one row use
+\[
+ P^m W^T\frac{I-(I-WW^T/B)^k}{WW^T}
+ =P^{m-1}R^{-1}\{I-(I-WW^T/B)^k\},
+\]
+where the scalar quotient stands for \(\sum_{j=0}^{k-1}(I-WW^T/B)^j/B\) and
+\(B>\sup\|P\|^2\). The norm error tends uniformly to zero by bounding
+\(s^{(m-1)/2}(1-s/B)^k\) on \([0,B]\). This proves~\eqn{22}.
+\end{proof}
+
+\subsection{A common part on an annulus}\label{sub:9.2}
+
+Work in one checkerboard class, which is tail measurable since the parity at a single
+distant site determines it. The class is preserved by both diagonal translations. Let
+\(S_i\) be the perimeter of \([-i,i]^2\), \(\pi_i\) its marginal under a DLR law in this
+class and \(\alpha_i\) the partition sum inside with that perimeter, using \(G_t\). Fix
+\(m\) from Lemma~\ref{lem:move}, using a common sufficiently large \(\ell\) for all four
+orientations. For \(s=l+2m\) write \(L_{ls}\) for the normalized face kernel on the
+annulus. Composition is exact, and the joint endpoint law is
+\[
+ \pi_{ls}(a,b)=\alpha_l(a)L_{ls}(a,b)\pi_s(b)/\alpha_s(b).
+\]
+On the support, \(w_i=\log(\alpha_i/\sqrt{\pi_i})\) is \(O(i+1)\) uniformly. The partition
+bounds follow from the square and collar estimates, and any extendible perimeter can be
+imposed with cost \(e^{O(i)}\) by filling a collar of width \(r+2\) on each side and using
+the finite specification. In the collar comparison one keeps the configuration at distance
+at least \(r+2\) on either side and uses the cone extension. Only \(O(i+1)\) sites and
+faces are involved. Put \(\bar w_i=\mathbb E w_i\). There are arbitrarily large \(l\) with
+\(\bar w_l-\bar w_s\le C\) by telescoping on an arithmetic progression. Indeed a drop
+larger than \(C\) at every sufficiently late step would violate the linear lower bound on
+\(\bar w_i\) for large enough \(C\).
+
+\paragraph{Padding both perimeters.} Choose on each side equally directed transverse
+coordinates and outward depth \(0,\ldots,2m\). Retain \(I=[-l+10m,l-10m]\) in these
+coordinates (Figure~\ref{fig:ring}) and use even cycles made by adding a fixed even number
+at least \(4r+4\) of steps to its edge length.
+
+Choose a reference alternating background in the fixed class. Call the two endpoint words
+padded if they equal it off the four retained intervals and on the first and last \(2r+2\)
+sites of each interval.
+
+This event has probability at least \(\kappa>0\) independent of \(l\). Indeed, prescribe
+the bounded patches simultaneously, retain the original configuration at distance at least
+\(r+1\) and fill the remaining gaps by the cone rule. The finite specification bounds the
+cost by a constant. Use the reference word on the added columns. Regard \(P_j\) as a
+kernel with its first index on the inner side and the second on the outer side. Each
+\(P_j\) is a cyclic row or its transpose by diagonal and axial reflection. For padded
+endpoints,
+\begin{equation}\label{eq:23}
+ L_{ls}(a,b)\asymp \mathsf M^2(a,b),\qquad
+ \mathsf M=\bigotimes_{j=1}^4 P_j^m,
+\end{equation}
+where each index of \(\mathsf M^2\) is the tuple of four extended cyclic words. The
+comparison constants may depend on \(m,r\) and the physical parameters. To see both
+comparisons, keep the four entire rectangular strips over \(I\) and fix the omitted
+endpoint words. Across the added cyclic columns the two short sides and the fixed
+horizontal data extend by the cone rule.
+
+In the plane the missing corners also extend. On each straight strip the data satisfy the
+distances by construction, and the alternating endpoint extensions past the strip ends
+satisfy the cross distances by the triangle path through the last endpoint on that side.
+
+More explicitly, a strip point at depth \(j\) and transverse distance \(d\) from the end
+is within \(d+j\) height units of the inner end and \(d+2m-j\) of the outer end.
+Continuing along the same straight edge adds exactly the transverse displacement. Points
+near different retained strips are separated by more than \(r\), and where two omitted
+endpoint sides meet they carry the same reference data. Only \(O_{m,r}(1)\) faces change,
+and the number of fillings of the changed region is bounded above by a constant. At least
+one filling exists in each direction. Since all legal physical weights are positive, these
+comparisons have bounded ratios.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(356,118)
+\put(4,5){\framebox(108,108){}}
+\put(24,25){\framebox(68,68){}}
+\put(38,93){\line(0,1){20}}\put(78,93){\line(0,1){20}}
+\put(38,5){\line(0,1){20}}\put(78,5){\line(0,1){20}}
+\put(4,39){\line(1,0){20}}\put(4,79){\line(1,0){20}}
+\put(92,39){\line(1,0){20}}\put(92,79){\line(1,0){20}}
+\put(58,59){\makebox(0,0){\(S_l\)}}
+\put(58,103){\makebox(0,0){\(I\)}}
+\put(119,106){\makebox(0,0)[l]{\(S_s\)}}
+\put(159,15){\framebox(134,88){}}
+\put(159,59){\line(1,0){134}}
+\put(159,68){\line(1,0){134}}
+\linethickness{1.15pt}
+\put(179,59){\line(1,0){94}}\put(188,68){\line(1,0){94}}
+\thinlines
+\put(226,110){\makebox(0,0){\small outer word}}
+\put(226,7){\makebox(0,0){\small inner word}}
+\put(226,37){\makebox(0,0){\(m+1\)}}
+\put(226,86){\makebox(0,0){\(m-1\)}}
+\put(299,68){\makebox(0,0)[l]{\small shifted}}
+\put(299,55){\makebox(0,0)[l]{\small original}}
+\put(179,59){\vector(1,1){9}}
+\end{picture}
+\caption{The four retained strips and a single strip viewed with depth increasing upwards.
+The heavy segments mark the trimmed observation and its translate in the case of outward
+and transverse displacements \(+1,+1\). Only the end pieces require completion. The
+displacements are enlarged for clarity.}
+\label{fig:ring}
+\end{figure}
+
+\paragraph{A bounded pairing on a set of positive mass.}
+For arbitrary supported endpoints restrict to the same strips, choosing deterministic
+connecting paths on the added columns for each endpoint separately. The cyclic upper bound
+still holds, since any two connecting paths and both vertical ends extend across the added
+rectangle. This map has bounded multiplicity, as all the discarded endpoint data occupy
+only boundedly many sites. It follows by Cauchy--Schwarz on its fibers and the operator
+norm bound that
+\[
+ \sum_{a,b}\sqrt{\pi_l(a)}\,L_{ls}(a,b)\sqrt{\pi_s(b)}\le C_m .
+\]
+For \(D=w_l(a)-w_s(b)\) the joint law therefore gives \(\mathbb E e^{-D}\le C_m\). Since
+\(D^-=\max(-D,0)\le e^{-D}\), we have \(\mathbb E|D|=\mathbb E D+2\mathbb E D^-\le
+C+2C_m\) along the chosen subsequence. On the padded pairs retain those with \(|\lfloor
+w_l\rfloor-\lfloor w_s\rfloor|\le J\) for fixed large \(J\), of total probability at least
+\(\kappa/2\). Denote this retained set of pairs by \(\mathcal B_l\). The sum functional
+\[
+ \mathcal C(N)=\sum_{(a,b)\in\mathcal B_l}\alpha_l(a)N(a,b)\pi_s(b)/\alpha_s(b)
+\]
+is a pairing of bounded nonnegative vectors with an auxiliary identity. For each permitted
+pair of integer bins \(i,j\) use one copy, with vectors \(e^{-i}\alpha_l\) and
+\(e^i\pi_s/\alpha_s\) restricted to the respective bins. They are bounded by constants
+times the square roots of the marginals, with bounded repetition.
+Indeed, for \(i\le w_l<i+1\) the first vector is bounded by \(e\sqrt{\pi_l}\). For \(j\le
+w_s<j+1\) and \(|i-j|\le J\) the second is bounded by \(e^J\sqrt{\pi_s}\). Each bin occurs
+at most \(2J+1\) times, and the padded tuple determines the endpoint word. Thus the
+auxiliary direct sum has uniformly bounded vector norms even as the number of bins grows.
+
+\paragraph{A common completion for the two observations.}
+Let \(\pi\) and \(\pi^d\) be the laws of \((h_v)_{v\in S_{l+m}}\) and \((h_{v+d})_{v\in
+S_{l+m}}\), with \(d=(1,1)\) or \((1,-1)\). Suppose along the chosen radii that
+\(\sum_w\min(\pi(w),\pi^d(w))\to0\). Taking \(A_l=\{w:\pi(w)<\pi^d(w)\}\) gives
+\(\pi(A_l)\to0\) and \(\pi^d(A_l)\to1\).
+
+Evaluate the event on the middle words restricted to \(I\) trimmed by \(2r+4\) more sites
+at both ends, completing all omitted sites by a fixed rule. For example, prescribe the
+reference word beyond \(r+1\) more steps on either side of the trimmed interval and fill
+the two gaps by the cone rule. This joins each retained end by unit steps to the
+alternating reference.
+
+For the translate use the identical rule in the translated coordinates. This is possible
+since \(d\) preserves the reference background.
+
+The completed words can be imposed at bounded cost keeping the tested interiors and the
+two padded endpoints. Indeed keep the cyclic fillings over the trimmed intervals (shifted
+by the transverse component for the translated test), including the vertical short ends.
+Fill the two remaining bands between the completed middle and endpoint rings. Their depths
+are at least \(m-1>r\). At the vertical short cuts the distance to an extension along any
+of the three horizontal lines is the distance via their junction on that line. Distinct
+retained strips are separated by more than \(r\), and the remote corner data are all
+reference data. These checks give the pairwise inequalities for the cone extension also
+for a one-step displacement. Only boundedly many sites are resummed. Each cyclic filling
+maps to an annular filling retaining the tested strips, with multiplicity bounded by the
+number of assignments on those discarded sites. The weight ratio is bounded independently
+of \(l\), since only boundedly many faces change. In the shifted comparison one may lose
+one more column at each end of a retained strip, already allowed by the trimming.
+
+Let \(Q\) be the diagonal indicator that the completed middle word belongs to \(A_l\). The
+first restricted contraction below is at most \(C_m\pi(A_l)\), and the second is at most
+\(C_m(1-\pi^d(A_l))\). Thus
+\[
+ \mathcal C(\mathsf M Q\mathsf M)\to0,\qquad
+ \mathcal C(\mathsf M_- (I-Q)\mathsf M_+)\to0.
+\]
+On side \(j\), \(\mathsf M_-\) uses \(P_j^{m+e_j}R_j\) and \(\mathsf M_+\) uses
+\(P_j^{m-e_j}R_j^{-1}\), where \(e_j=\pm1\) is the outward component and \(R_j\)
+implements the transverse shift. With our index convention \(R_j\) places a middle word at
+its displaced transverse coordinates before contraction with the inner strip, and
+\(R_j^{-1}\) undoes that indexing for the outer strip.
+
+Apply~\eqn{22} to the first limit one factor at a time, absorbing all other nonnegative
+bounded factors in the vectors. On a side with \(e_j=-1\) use the second implication with
+the opposite shift. This gives \(\mathcal C(\mathsf M_- Q\mathsf M_+)\to0\). Since each
+shift commutes with its row,
+\[
+ \mathsf M_-\mathsf M_+=\mathsf M^2,\qquad
+ \mathcal C(\mathsf M^2)\longrightarrow0.
+\]
+But~\eqn{23} and the retained endpoint mass give \(\mathcal C(\mathsf M^2)\ge
+c_m\kappa/2\). This is the required contradiction.
+
+\paragraph{Diagonal periods.}
+An extreme DLR law has trivial tail, since conditioning on a nontrivial tail event would
+decompose it into two DLR laws. In particular it is supported on one checkerboard class.
+Its translates are also extreme. If its translate differed, the conditional expectations
+of a distinguishing local test given the exterior of the free sites of the middle square
+would tend to different constants under the two laws by reverse martingale convergence. By
+DLR the two conditional expectations are given by the same function of the observed
+perimeter, because the specification commutes with translations. A threshold strictly
+between the two constants separates the perimeter distributions with error tending to
+zero. This contradicts the overlap just proved. Thus every extreme law has both diagonal
+periods.
+
+The DLR set is compact and convex by the finite-alphabet local equations. By the
+Krein--Milman theorem it is the closed convex hull of its extreme points. The two diagonal
+periods generate an index-two sublattice. Theorem~B therefore puts every extreme point
+among the \(\mu_g\), whose finite convex hull is closed. This proves Theorem~C.
+\hfill\(\square\)
+
+\section*{Scope of the finite checks}
+The companion program uses the Python standard library. For \(r=6,7\)
+it computes the dimensions of the path quotients through length \(r-1\)
+by enumerating reversals. It compares direct path counts through energy
+\(12\) at cutoff \(12\) with backward recursions at \(12,14,26\), checks
+reflection, parity and the identity-sweep visit count, and tests the
+extension rule on sample frames. These calculations use integers.
+
+Floating-point checks cover the two edge Gram matrices, crossing, endpoint
+phases, braid and cup identities, and periodic and reflected continuants at
+width four. The optional tables give expected values in both \(\rho\) columns
+and for the normalized pair \((1,1)\). The program checks the computed Gram
+matrices separately. It also tests the strip kernel, a rotated pinned cylinder,
+ordered path minors and path tails. At \(p=0.011\), \(t=0.368\) it compares two
+contractions of the square of side \(4\) and computes center probabilities through
+side \(12\). At \(p=0.25\) it compares a square of side \(10\) with a path of
+cutoff \(24\). At the same \(p\), open-row power iterations at widths \(4,6\) are diagnostic.
+Only at width \(8\) is absolute error below \(2\times10^{-5}\) required against
+the surface series, for both \(y=0\) and \(y=0.131\). The uniform estimates,
+infinite-volume limits and DLR assertions are proved analytically.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{ABF}
+G.~E. Andrews, R.~J. Baxter and P.~J. Forrester,
+\href{https://doi.org/10.1007/BF01014383}{Eight-vertex SOS model and generalized
+Rogers--Ramanujan-type identities},
+\emph{J. Stat. Phys.} \textbf{35} (1984), nos.~3--4, 193--266.
+
+\bibitem{BMNS}
+S. Bachmann, S. Michalakis, B. Nachtergaele and R. Sims,
+\href{https://doi.org/10.1007/s00220-011-1380-0}{Automorphic equivalence within
+gapped phases of quantum lattice systems},
+\emph{Comm. Math. Phys.} \textbf{309} (2012), no.~3, 835--871.
+
+\bibitem{BPO}
+R.~E. Behrend, P.~A. Pearce and D.~L. O'Brien,
+\href{https://doi.org/10.1007/BF02179576}{Interaction-round-a-face models with
+fixed boundary conditions: The ABF fusion hierarchy},
+\emph{J. Stat. Phys.} \textbf{84} (1996), nos.~1--2, 1--48.
+\href{https://arxiv.org/abs/hep-th/9507118}{arXiv:hep-th/9507118} (1995).
+
+\bibitem{Foda}
+O. Foda, \href{https://doi.org/10.1016/j.nuclphysb.2018.01.011}{Off-critical
+local height probabilities on a plane and critical partition functions on a cylinder},
+\emph{Nuclear Phys. B} \textbf{928} (2018), 279--306.
+\href{https://arxiv.org/abs/1711.03337}{arXiv:1711.03337} (2017).
+
+\bibitem{HW}
+M.~B. Hastings and X.-G. Wen,
+\href{https://doi.org/10.1103/PhysRevB.72.045141}{Quasiadiabatic continuation
+of quantum states: The stability of topological ground-state degeneracy and
+emergent gauge invariance},
+\emph{Phys. Rev. B} \textbf{72} (2005), no.~4, 045141.
+
+\bibitem{LP}
+S. Lukyanov and Y. Pugai,
+\href{https://doi.org/10.1016/0550-3213(96)00221-0}{Multi-point local
+height probabilities in the integrable RSOS model},
+\emph{Nuclear Phys. B} \textbf{473} (1996), no.~3, 631--658.
+
+\bibitem{OP}
+D.~L. O'Brien and P.~A. Pearce,
+\href{https://doi.org/10.1088/0305-4470/30/7/017}{Surface free energies,
+interfacial tensions and correlation lengths of the ABF models},
+\emph{J. Phys. A} \textbf{30} (1997), no.~7, 2353--2366.
+\href{https://arxiv.org/abs/cond-mat/9607033}{arXiv:cond-mat/9607033} (1996).
+
+\bibitem{PW}
+Q. Peng and P. Wu,
+\href{https://github.com/zxcipo753/exact-critical-fugacity-phase-transition-hard-hexagon-model}{Exact
+critical fugacity and phase transition for the hard-hexagon model},
+preprint, 2026.
+
+\bibitem{W1}
+S.~O. Warnaar,
+\href{https://doi.org/10.1007/BF02179790}{Fermionic solution of the
+Andrews--Baxter--Forrester model. I. Unification of TBA and CTM methods},
+\emph{J. Stat. Phys.} \textbf{82} (1996), nos.~3--4, 657--685.
+
+\bibitem{W2}
+S.~O. Warnaar,
+\href{https://doi.org/10.1007/BF02179577}{Fermionic solution of the
+Andrews--Baxter--Forrester model. II. Proof of Melzer's polynomial identities},
+\emph{J. Stat. Phys.} \textbf{84} (1996), nos.~1--2, 49--83.
+
+\end{thebibliography}
+\end{document}
