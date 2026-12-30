@@ -12,11 +12,11 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publication_date": "2026-12-30",
   "license": "cc-by-4.0",
   "access_right": "open",
-  "description": "For the Andrews–Baxter–Forrester model in regime III, the Stage-1 Lean 4 proofs establish the path truncation bound (12) and finite square conditioning, assume the four-variable Riemann relation for the real inversion and braid calculations, and leave the physical convergence term in (21) and the Gibbs classification to the analytic argument.",
+  "description": "For the Andrews–Baxter–Forrester model in regime III, the extremal Gibbs measures correspond to the 2(r − 2) ordered pairs of adjacent heights for r ≥ 3, 0 < p < 1 and 0 < u < π/r. This revision treats the whole interior at positive fractional clearance, allows a small fraction of legal perimeter changes, gives sharp path truncation asymptotics and bounds dependence in each phase. The separately archived Stage-1 Lean 4 proofs cover the path upper bound (12) for every legal terminal edge and finite square conditioning for r ≥ 6. Real inversion and braid calculations in the companion assume the four-variable Riemann relation. The physical limit, sharpness and Gibbs classification are proved analytically.",
   "keywords": [
     "Andrews–Baxter–Forrester model",
     "restricted solid-on-solid models",

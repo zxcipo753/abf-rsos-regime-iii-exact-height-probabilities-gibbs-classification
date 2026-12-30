@@ -332,6 +332,30 @@ def hist(r, b, c, m, K):
     return out
 
 
+def single_tail_check(r, b, c):
+    """Group paths by energy and the position of the sole late straight step."""
+    last = 8
+    paths = []
+    for a in range(1, r):
+        for h in words(r, last + 1, a):
+            if h[-2:] == (b, c):
+                steps = tuple(j for j in range(1, last + 1) if h[j - 1] != h[j + 1])
+                paths.append((a, steps))
+    for m in range(0, last, 2):
+        direct = Counter()
+        for a, steps in paths:
+            late = [j for j in steps if j > m]
+            if len(late) == 1:
+                direct[late[0], a, sum(steps)] += 1
+        expected = Counter()
+        for j in range(m + 1, last + 1):
+            d, e = (2 * c - b, c) if j % 2 else (b, 2 * b - c)
+            if 0 < d < r and e in adj(r, d):
+                for (a, energy), count in hist(r, d, e, m, m * (m + 1) // 2).items():
+                    expected[j, a, energy + j] += count
+        require(direct == expected, (r, b, c, m, "single late straight step"))
+
+
 def quotient_check(r):
     # Rescaled cup relations identify paths which differ at a single local
     # reversal, killing the component at a forced reversal.
@@ -387,6 +411,7 @@ def pathcheck(model):
         print("b c a | coefficients of x^0 through x^12")
     for b in model.H:
         for c in adj(r, b):
+            single_tail_check(r, b, c)
             brute = Counter()
             for h in product(model.H, repeat=4):
                 h = h + (b, c)
@@ -645,7 +670,12 @@ def stripcheck():
 
 def main():
     stripcheck()
-    for r in (6, 7):
+    for b, c in ((1, 2), (2, 1)):
+        for m in (0, 2, 12, 26):
+            require(hist(3, b, c, m, 351) == Counter({(b, 0): 1}))
+        single_tail_check(3, b, c)
+    print("PASS 3 forced checkerboard paths")
+    for r in (4, 5, 6, 7):
         M = Model(r, 0.011)
         M.local()
         M.folded()
@@ -659,7 +689,7 @@ def main():
         print(
             "PASS",
             r,
-            "cup dimensions, exact paths, diagonal energy, parity, reflection, stabilization, ordered minors, frame extension",
+            "cup dimensions, exact paths, single late steps, diagonal energy, parity, reflection, stabilization, ordered minors, frame extension",
         )
         squares(M)
         coldcheck(r)

@@ -1,86 +1,51 @@
-Local height probabilities and Gibbs measures for the ABF model in regime III
-============================================================================
+# Local height probabilities and Gibbs measures for the ABF model in regime III
 
-Peiwei Wu, Qian Peng  
-December 30, 2026 · 1.0.1
+Peiwei Wu, Qian Peng
 
-[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25766211) · [Original deposit](https://doi.org/10.5281/zenodo.25766212)
+First release December 30, 2026 · Source revision 1.1.0
 
 Qian Peng is the corresponding author (qianpeng@student.unimelb.edu.au).
 
-Peiwei Wu · https://orcid.org/0009-0008-3096-1669  
-Qian Peng · https://orcid.org/0009-0009-2486-2485
+[Concept DOI](https://doi.org/10.5281/zenodo.25766211) · [First deposit](https://doi.org/10.5281/zenodo.25766212) · [Repository](https://github.com/zxcipo753/abf-rsos-regime-iii-exact-height-probabilities-gibbs-classification)
 
-https://github.com/zxcipo753/abf-rsos-regime-iii-exact-height-probabilities-gibbs-classification
+**Version of the paper.** The revised paper is in [main.tex](main.tex), including the bibliography. The enclosed [main.pdf](main.pdf) is the published [1.0.2 edition](https://doi.org/10.5281/zenodo.25789575). It covers r ≥ 6 and fixed windows. The source revision has not been typeset or deposited.
 
-Results
--------
+## Results
 
-The paper treats the Andrews–Baxter–Forrester restricted solid-on-solid
-model in regime III for every integer r ≥ 6, every 0 < p < 1 and every
-0 < u < π/r. The perimeter alternates between two adjacent heights.
+For the Andrews–Baxter–Forrester restricted solid-on-solid model in regime III, the extremal DLR measures correspond to the 2(r − 2) ordered pairs of adjacent heights, for every integer r ≥ 3, 0 < p < 1 and 0 < u < π/r. At r = 3 the two checkerboards are forced.
 
-Theorem A gives exponential convergence in total variation for fixed windows
-at positive fractional distance from all four sides. The one-site law is
-the normalized ABF series. Equation (21) separates the physical side length
-n in faces from the independent even path cutoff m. On odd sites the
-ordered boundary heights are exchanged.
+* **Theorem A** gives exponential convergence in total variation on the whole inner square at positive fractional distance from the boundary. A legal change at s perimeter sites costs at most an additional factor exp(Cs) in the bound. Exponential convergence persists if at most ηn perimeter heights are legally changed, for a sufficiently small η depending on the parameters and the clearance. The one-site law is the normalized ABF series, with the ordered pair reversed on the other sublattice.
+* **Theorem B** gives the periodic simplex, full extremality and exponential convergence in mean total variation conditional on the exterior in each phase. Proposition 8.3 bounds the correlation of square-integrable functions on separated half-planes within a phase. It gives an upper bound on the decay factor without an attainment claim.
+* **Theorem C** gives both diagonal periods for every extremal DLR law. Only this step uses the annulus argument in Section 9.
 
-Theorem B identifies the 2(r − 2) limiting laws as extremal DLR measures
-and describes the periodic simplex. Theorem C proves that every extremal
-law has both diagonal periods. Only this last step uses Section 9.
+Equation (21) separates the side length n in faces from the independent even path cutoff m. At fixed x the path error is asymptotic to a positive multiple of x^(m+1) for every terminal edge on a nonconstant initial sublattice. It is zero on a frozen sublattice.
 
-Stage-1 formalization
----------------------
+## Formalization and scope
 
-The separate companion `Abf-lean4-stage1-v101.tar.gz` proves
-(12) from the legal paths and the positive product factors for every
-even cutoff, including zero, and every 0 < x < 1. It also treats the
-finite square law. The real inversion and braid calculations assume the
-four-variable Riemann relation for the theta product. The proof of (12)
-is independent of that hypothesis.
+The separate [Stage-1 Lean 4 companion](https://github.com/zxcipo753/abf-rsos-regime-iii-exact-height-probabilities-gibbs-classification/releases/download/v1.0.1/Abf-lean4-stage1-v101.tar.gz) has SHA-256 `64ecfbd58145c2c76fc3374b4644a9ff3326948d1ead5297d6a338cfca7f07aa`. Its `verification.json` identifies the 1.0.0 and 1.0.1 files. Its line numbers and recorded runs refer to those editions. The proofs cover the unchanged bound (12) for every legal terminal edge, even cutoff including zero and 0 < x < 1. The finite square results assume r ≥ 6. The real inversion and braid calculations assume the four-variable Riemann relation for the theta product. The path bound is independent of that hypothesis.
 
-The physical error in (21), the identification of the plane marginal,
-the spectral estimates and the DLR classification are outside these
-proofs. None of Theorems A–C, Propositions 2.1 and 6.1 or Lemma 9.1
-is fully formalized. The companion's SCOPE.md lists the hypotheses,
-and verification.json identifies both the original source and this
-revision. The archived proof evidence comes from the original runs.
+The spectral estimates, sharp path asymptotics, physical convergence in (21), identification of the plane law, perimeter stability, conditional variation, correlation bound and DLR classification are analytic. None of Theorems A–C is fully formalized. See the archive's `SCOPE.md` for the individual statements.
 
-Files and checks
-----------------
+## Finite checks
 
-The paper is in main.pdf. The self-contained LaTeX source is main.tex.
-The bibliography is included. CITATION.cff describes the companion
-software. The deposit metadata for the preprint are in .zenodo.json.
+Use Python 3.8 or later with the standard library. Check the supplied files before any local build changes the PDF checksum.
 
-Run the following commands in the directory containing these files.
-Check the distributed PDF before recompiling, as a local build may change
-the PDF timestamp and checksum.
+```sh
+shasum -a 256 -c SHA256SUMS.txt
+python3 -I -B -W error verify.py
+python3 -O -I -B -W error verify.py
+python3 -I -B -W error verify.py --tables
+```
 
-    shasum -a 256 -c SHA256SUMS.txt
-    python3 -I -B -W error verify.py
-    python3 -O -I -B -W error verify.py
-    python3 -I -B -W error verify.py --tables
-    SOURCE_DATE_EPOCH=0 tectonic main.tex
+The integer checks include forced paths for r = 3. For r = 4, 5, 6, 7 they cover quotient dimensions, path counts through energy 12, single late straight steps through position 8, parity, reflection, visit counts and sample boundary extensions. Floating-point tests cover local identities, small transfer matrices, the strip kernel, a rotated cylinder, square contractions, path probabilities and the surface series. These tests are independent of the analytic proofs.
 
-The verifier requires Python 3.8 or later and uses only the standard
-library. All checks run with or without optimization. The optional tables show the separate square and path sequences.
-For r = 6, boundary heights (1, 2), p = 0.011 and u/(π/r) = 0.368, the
-central probability of height 1 is 0.895338457 at n = 12. The path values
-are 0.761880983 at m = 12 and 0.761880978 at m = 96.
+For r = 6, boundary (1, 2), p = 0.011 and u/(π/r) = 0.368, the central probability of height 1 is 0.895338457 at n = 12. The path values are 0.761880983 at m = 12 and 0.761880978 at m = 96.
 
-For r = 6 and 7 the integer checks cover the cup quotient dimensions,
-path counts through energy 12, reflection, parity, square visit counts and
-sample boundary extensions. Floating-point checks cover local identities,
-small transfer matrices, the strip kernel, the rotated cylinder, two
-square contractions, path probabilities and the surface series. The
-uniform estimates, infinite-volume limits and classification are analytic
-arguments in the paper.
+The checksum manifest covers the source, the 1.0.2 PDF, the verifier, this README, CITATION.cff and .zenodo.json. The preprint is licensed under CC BY 4.0.
 
-The checksum manifest covers main.tex, main.pdf, verify.py, README.md and
-CITATION.cff. The preprint is licensed under CC BY 4.0.
+## Version history
 
-
-## Release Notes
-- **v1.0.2 (2026-12-30)**: Structural elegance upgrade organizing the manuscript into named theorem, proposition, lemma, and proof environments with full one-to-one preservation of all statements, bounds, and verification checks (independent blind regression audit: 0 P0 / 0 P1 / 0 P2 on manuscript text; original first-release date preserved).
+* 1.1.0 extends the parameter range and the window estimate, treats perimeter perturbations, gives the leading path error and a logarithmic remainder for the pinned surface cost, and quantifies dependence within a phase.
+* 1.0.2 organizes the arguments into named statements and adds a dependency roadmap.
+* 1.0.1 records the scope of the formal companion.
+* 1.0.0 is the first release.
