@@ -12,12 +12,17 @@ pi = math.pi
 exp = cmath.exp
 prod = math.prod
 TABLES = "--tables" in sys.argv
-if not __debug__:
-    raise SystemExit("Run without -O to keep the assertions enabled.")
+
+
+def require(condition, detail="finite check failed"):
+    """Keep each numerical test active under optimized Python."""
+    if not condition:
+        raise AssertionError(detail() if callable(detail) else detail)
 
 
 def near(a, b=0, tol=3.0e-9):
-    assert abs(a - b) <= tol * max(1.0, abs(a), abs(b)), (a, b, abs(a - b))
+    require(all(math.isfinite(abs(z)) for z in (a, b, tol)), (a, b, tol))
+    require(abs(a - b) <= tol * max(1.0, abs(a), abs(b)), (a, b, abs(a - b)))
 
 
 def adj(r, a):
@@ -49,8 +54,9 @@ def lin(a, A, b, B):
 
 
 def matcheck(A, B, tol=3.0e-9):
-    assert len(A) == len(B) and len(A[0]) == len(B[0])
+    require(len(A) == len(B) and len(A[0]) == len(B[0]))
     for row, col in zip(A, B):
+        require(len(row) == len(col) == len(A[0]), "ragged matrix")
         for a, b in zip(row, col):
             near(a, b, tol)
 
@@ -272,7 +278,7 @@ class Model:
             dd = d(z + j - 1)
             C, C1 = C1, lin(1, mm(C1, V), -dd, C)
             prev, scale = scale, scale * norm(V) + abs(dd) * prev
-        assert norm(C1) <= 1.0e-10 * scale, (self.r, norm(C1) / scale)
+        require(norm(C1) <= 1.0e-10 * scale, lambda: (self.r, norm(C1) / scale))
 
     def folded(self):
         r = self.r
@@ -354,7 +360,7 @@ def quotient_check(r):
                 expected = (
                     abs(a - b) <= k and (a - b - k) % 2 == 0 and k + 2 <= a + b <= 2 * r - 2 - k
                 )
-                assert dim == int(expected), (r, k, a, b, dim)
+                require(dim == int(expected), (r, k, a, b, dim))
 
 
 def direct_energy_table(r):
@@ -369,7 +375,7 @@ def direct_energy_table(r):
             # antidiagonals. Check the face count directly on a 12-square.
             g = h + tuple(h[12 + (k % 2)] for k in range(14, 25))
             visited = sum(g[i + j] != g[i + j + 2] for i in range(12) for j in range(12))
-            assert visited == cost
+            require(visited == cost)
     return result
 
 
@@ -387,15 +393,15 @@ def pathcheck(model):
                 if all(abs(u - v) == 1 for u, v in zip(h, h[1:])):
                     k = sum(j for j in range(1, 5) if h[j - 1] != h[j + 1])
                     brute[h[0], k] += 1
-            assert brute == hist(r, b, c, 4, 20)
+            require(brute == hist(r, b, c, 4, 20))
             H = hist(r, b, c, 12, 12)
-            assert all(H[a, k] == direct[b, c, a, k] for a in model.H for k in range(13))
-            assert H == hist(r, b, c, 14, 12) == hist(r, b, c, 26, 12)
-            assert H[b, 0] == 1 and sum(v for (a, j), v in H.items() if not j) == 1
-            assert all((a - b - 2 * k) % 4 == 0 for (a, k) in H)
-            assert hist(r, r - b, r - c, 12, 12) == Counter(
+            require(all(H[a, k] == direct[b, c, a, k] for a in model.H for k in range(13)))
+            require(H == hist(r, b, c, 14, 12) == hist(r, b, c, 26, 12))
+            require(H[b, 0] == 1 and sum(v for (a, j), v in H.items() if not j) == 1)
+            require(all((a - b - 2 * k) % 4 == 0 for (a, k) in H))
+            require(hist(r, r - b, r - c, 12, 12) == Counter(
                 {(r - a, k): v for (a, k), v in H.items()}
-            )
+            ))
             if TABLES:
                 for a in model.H:
                     if (a - b) % 2 == 0:
@@ -407,17 +413,17 @@ def pathcheck(model):
             for a in model.H:
                 for d in model.H:
                     if a < d and a % 2 == d % 2 == parity:
-                        assert u[a] * v[d] > u[d] * v[a]
+                        require(u[a] * v[d] > u[d] * v[a])
 
 
 def normalize(v):
     Z = sum(v)
-    assert Z > 0
+    require(Z > 0)
     return [a / Z for a in v]
 
 
 def pathvec(model, b, c, m):
-    assert m % 2 == 0
+    require(m % 2 == 0)
     vec = {(b, c): 1.0}
     for j in range(m, 0, -1):
         out = defaultdict(float)
@@ -436,7 +442,7 @@ def tv(a, b):
 
 def physical(model, b, c, n, t, gauge=False):
     """n by n faces. Retain all four pinned sides, including corner faces."""
-    assert n % 2 == 0
+    require(n % 2 == 0)
     f = model.G if gauge else model.W
     w = lambda i, j: (b, c)[(i + j) % 2]
     d = {(tuple(w(0, j) for j in range(n + 1)), 0): 1.0}
@@ -451,14 +457,14 @@ def physical(model, b, c, n, t, gauge=False):
                     if abs(u - left) != 1 or abs(u - right) != 1:
                         continue
                     z = f(t, left, up, u, right)
-                    assert abs(z.imag) < 1.0e-12 and z.real > 0
+                    require(abs(z.imag) < 1.0e-12 and z.real > 0)
                     center = u if i == j - 1 == n // 2 else a
                     vals[h[:j] + (u,) + h[j + 1 :], center] += v * z.real
             d = vals
         d = {(h[1:], a): v for (h, a), v in d.items()}
     prob = [0.0] * model.r
     for (h, a), v in d.items():
-        assert a and h == tuple(w(n, j) for j in range(n + 1))
+        require(a and h == tuple(w(n, j) for j in range(n + 1)))
         prob[a] += v
     return normalize(prob), sum(prob)
 
@@ -518,7 +524,7 @@ def squares(M):
             s = [M.E(i) for i in M.H]
             C = max(s) / min(s) * prod(1 + M.x**j for j in range(1, 100))
             for h, q in zip((2, 4, 6, 8, 12, 24), v):
-                assert tv(q, v[-1]) <= C * M.x ** (h + 1) / (1 - M.x) + 1.0e-13
+                require(tv(q, v[-1]) <= C * M.x ** (h + 1) / (1 - M.x) + 1.0e-13)
             if TABLES:
                 print(b, c, "|", *(f"{q[b]:.9f}" for q in v))
 
@@ -549,13 +555,13 @@ def check_frame(r, n, a, pick):
         if min(i, n - i, j, n - j) == 0
     ]
     core = {(i, j): ext(i, j, boundary) for i in range(n + 1) for j in range(n + 1)}
-    assert all(core[i, j] == h for i, j, h in boundary)
+    require(all(core[i, j] == h for i, j, h in boundary))
     for (i, j), v in core.items():
-        assert 1 <= v < r and (v - a - i - j) % 2 == 0
+        require(1 <= v < r and (v - a - i - j) % 2 == 0)
         if i:
-            assert abs(core[i - 1, j] - v) == 1
+            require(abs(core[i - 1, j] - v) == 1)
         if j:
-            assert abs(core[i, j - 1] - v) == 1
+            require(abs(core[i, j - 1] - v) == 1)
 
 
 def surface_limit(M, b, c):
@@ -601,10 +607,10 @@ def coldcheck(r):
             valy = open_power(M, b, c, 8, 0.131)
             # Empirical regressions on the indicated finite instances.
             # These tolerance tests are not used to certify a spectral gap.
-            assert max(abs(vals[-1] - target), abs(valy - target)) < 2.0e-5
+            require(max(abs(vals[-1] - target), abs(valy - target)) < 2.0e-5)
             sq = physical(M, b, c, 10, 0.368)[0]
             dist = tv(sq, pathvec(M, b, c, 24))
-            assert dist < 0.001
+            require(dist < 0.001)
             if TABLES:
                 print(
                     b,
@@ -632,9 +638,9 @@ def stripcheck():
             g = -math.log(modulus)
             v = math.exp(-pi * y)
             near(g, math.log1p(v) - math.log1p(-v), 1.0e-13)
-            assert g > 0
+            require(g > 0)
             if y >= 0.9:
-                assert 2 * v - 1.0e-14 <= g <= 3 * v
+                require(2 * v - 1.0e-14 <= g <= 3 * v)
 
 
 def main():

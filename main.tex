@@ -2219,8 +2219,18 @@ Only at width \(8\) is absolute error below \(2\times10^{-5}\) required against
 the surface series, for both \(y=0\) and \(y=0.131\). The uniform estimates,
 infinite-volume limits and DLR assertions are proved analytically.
 
+\section*{Formalization}
+The Lean 4 formalization proves the path estimate~\eqn{12} for every legal
+terminal edge, every even cutoff (including zero) and every \(0<x<1\).
+It also treats the finite square law and its conditional weights.
+The real inversion and braid calculations assume the four-variable
+Riemann relation for the theta product. The truncation proof uses no
+such assumption. The physical square error in~\eqn{21} and the Gibbs
+classification remain analytic arguments. None of the three theorems,
+two propositions or the lemma is formalized in full.
+
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}

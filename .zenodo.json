@@ -12,16 +12,36 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-30",
   "license": "cc-by-4.0",
   "access_right": "open",
-  "description": "For the Andrews–Baxter–Forrester restricted solid-on-solid model in regime III, we study square boxes with an alternating pair of adjacent boundary heights. For every integer r ≥ 6, 0 < p < 1 and 0 < u < π/r, fixed windows at positive fractional distance from the boundary converge exponentially in total variation. We identify the one-site marginal with the classical local height series and give separate error bounds for the box size and the path truncation. The 2(r − 2) limits are extremal Gibbs measures and their convex hull exhausts the periodic laws. A separate annulus argument gives both diagonal periods for every extremal law. The proof uses a reflected double row to estimate the overlap of a prescribed row with the leading periodic subspace. A square contraction identifies the multiplicities of the singular values at a cut.",
+  "description": "For the Andrews–Baxter–Forrester model in regime III, the Stage-1 Lean 4 proofs establish the path truncation bound (12) and finite square conditioning, assume the four-variable Riemann relation for the real inversion and braid calculations, and leave the physical convergence term in (21) and the Gibbs classification to the analytic argument.",
   "keywords": [
     "Andrews–Baxter–Forrester model",
     "restricted solid-on-solid models",
     "local height probabilities",
     "DLR measures",
     "corner transfer matrices"
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson",
+      "email": "qianpeng@student.unimelb.edu.au"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25766211",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/abf-rsos-regime-iii-exact-height-probabilities-gibbs-classification",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
   ]
 }

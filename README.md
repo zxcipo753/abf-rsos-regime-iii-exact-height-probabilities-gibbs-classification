@@ -2,7 +2,9 @@ Local height probabilities and Gibbs measures for the ABF model in regime III
 ============================================================================
 
 Peiwei Wu, Qian Peng  
-December 30, 2026
+December 30, 2026 · 1.0.1
+
+[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25766211) · [Original deposit](https://doi.org/10.5281/zenodo.25766212)
 
 Qian Peng is the corresponding author (qianpeng@student.unimelb.edu.au).
 
@@ -28,6 +30,23 @@ Theorem B identifies the 2(r − 2) limiting laws as extremal DLR measures
 and describes the periodic simplex. Theorem C proves that every extremal
 law has both diagonal periods. Only this last step uses Section 9.
 
+Stage-1 formalization
+---------------------
+
+The separate companion `Abf-lean4-stage1-v101.tar.gz` proves
+(12) from the legal paths and the positive product factors for every
+even cutoff, including zero, and every 0 < x < 1. It also treats the
+finite square law. The real inversion and braid calculations assume the
+four-variable Riemann relation for the theta product. The proof of (12)
+is independent of that hypothesis.
+
+The physical error in (21), the identification of the plane marginal,
+the spectral estimates and the DLR classification are outside these
+proofs. None of Theorems A–C, Propositions 2.1 and 6.1 or Lemma 9.1
+is fully formalized. The companion's SCOPE.md lists the hypotheses,
+and verification.json identifies both the original source and this
+revision. The archived proof evidence comes from the original runs.
+
 Files and checks
 ----------------
 
@@ -40,12 +59,13 @@ Check the distributed PDF before recompiling, as a local build may change
 the PDF timestamp and checksum.
 
     shasum -a 256 -c SHA256SUMS.txt
-    python3 -I -B verify.py
-    python3 -I -B verify.py --tables
-    tectonic main.tex
+    python3 -I -B -W error verify.py
+    python3 -O -I -B -W error verify.py
+    python3 -I -B -W error verify.py --tables
+    SOURCE_DATE_EPOCH=0 tectonic main.tex
 
 The verifier requires Python 3.8 or later and uses only the standard
-library. The optional tables show the separate square and path sequences.
+library. All checks run with or without optimization. The optional tables show the separate square and path sequences.
 For r = 6, boundary heights (1, 2), p = 0.011 and u/(π/r) = 0.368, the
 central probability of height 1 is 0.895338457 at n = 12. The path values
 are 0.761880983 at m = 12 and 0.761880978 at m = 96.
