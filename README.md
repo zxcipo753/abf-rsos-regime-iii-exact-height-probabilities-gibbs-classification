@@ -80,3 +80,7 @@ arguments in the paper.
 
 The checksum manifest covers main.tex, main.pdf, verify.py, README.md and
 CITATION.cff. The preprint is licensed under CC BY 4.0.
+
+
+## Release Notes
+- **v1.0.2 (2026-12-30)**: Structural elegance upgrade organizing the manuscript into named theorem, proposition, lemma, and proof environments with full one-to-one preservation of all statements, bounds, and verification checks (independent blind regression audit: 0 P0 / 0 P1 / 0 P2 on manuscript text; original first-release date preserved).

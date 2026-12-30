@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this work when using the accompanying verification software."
 type: software
 title: "Local height probabilities and Gibbs measures for the ABF model in regime III"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-30"
 doi: "10.5281/zenodo.25766211"
 authors:
@@ -24,7 +24,7 @@ preferred-citation:
       family-names: Peng
       email: qianpeng@student.unimelb.edu.au
       orcid: "https://orcid.org/0009-0009-2486-2485"
-  version: "1.0.1"
+  version: "1.0.2"
   year: 2026
   doi: "10.5281/zenodo.25766211"
   url: "https://github.com/zxcipo753/abf-rsos-regime-iii-exact-height-probabilities-gibbs-classification"

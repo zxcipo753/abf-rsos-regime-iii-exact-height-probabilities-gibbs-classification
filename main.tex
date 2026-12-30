@@ -15,9 +15,9 @@
 \widowpenalty=8000
 \clubpenalty=8000
 \allowdisplaybreaks[1]
-\newtheorem*{thma}{Theorem A}
-\newtheorem*{thmb}{Theorem B}
-\newtheorem*{thmc}{Theorem C}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem*{maintheorem}{Main Theorem}
 \newtheorem{proposition}{Proposition}[section]
 \newtheorem{lemma}[proposition]{Lemma}
 \newcommand{\ind}{\mathbf{1}}
@@ -53,6 +53,28 @@ extremal law. The proof uses a reflected double row to estimate the overlap
 of a prescribed row with the leading periodic subspace. A square contraction
 identifies the multiplicities of the singular values at a cut.
 \end{abstract}
+
+\begin{maintheorem}[Regime III]
+Fix an integer \(r\ge 6\), \(0<p<1\) and \(0<u<\pi/r\).
+Taking the bulk limit of squares with alternating boundary heights gives
+a bijection
+\[
+ (b,c)\longmapsto\mu_g,\qquad g|_{\mathrm{even}}=b,\quad g|_{\mathrm{odd}}=c,
+\]
+from ordered adjacent height pairs to extremal DLR laws. The checkerboard
+class and the two sublattice means recover the pair. Every DLR law is a
+unique convex combination of these \(2(r-2)\) limits.
+\end{maintheorem}
+
+\paragraph{Dependency roadmap.}
+Starting from the row gap (Proposition~\ref{prop:gap}), we use the four
+tangent vectors of Lemma~\ref{lem:tangents} to determine the cut
+multiplicities in Proposition~\ref{prop:paths}. The fixed row, boundary
+tensor and four pinned sides (Propositions~\ref{prop:phase},
+\ref{prop:tensor} and~\ref{prop:surface}) give the square limit in
+Theorem~\ref{thm:A}. Equation~\eqn{21} separates the two errors.
+Tiling and tail triviality give Theorem~\ref{thm:B}. Only
+Theorem~\ref{thm:C} needs the annulus comparison in Proposition~\ref{prop:overlap}.
 
 \section*{The boundary problem}
 
@@ -128,7 +150,7 @@ in Section~\ref{sec:4} gives finiteness. Write \(q_m^{b,c}\) and \(q^{b,c}\)
 for the probability vectors proportional to \(E_a X_m(a,b,c;x^2)\) and
 \(E_a X(a,b,c;x^2)\), respectively.
 
-\begin{thma}[Alternating boundaries]
+\begin{theorem}[Alternating boundaries]\label{thm:A}
 For every \(g\in\cG\) there is a DLR law \(\mu_g\) invariant under both
 diagonal translations. Fix a finite window \(B\) and \(\delta>0\). If
 \(B+y\subset\Lambda_n\) is at distance at least \(\delta n\) from every
@@ -151,21 +173,21 @@ For a site with the stated clearance and any independent even cutoff \(m\),
 \]
 The constants in the physical error may depend on the model parameters,
 window and clearance, and can be chosen simultaneously for all \(g\).
-\end{thma}
+\end{theorem}
 
-\begin{thmb}[Periodic simplex and extremality]
+\begin{theorem}[Periodic simplex and extremality]\label{thm:B}
 The laws \(\mu_g\) are distinct and extremal among all DLR laws.
 Every periodic DLR law is a unique convex combination of these laws.
-\end{thmb}
+\end{theorem}
 
-\begin{thmc}[Arbitrary exteriors]
+\begin{theorem}[Arbitrary exteriors]\label{thm:C}
 Every extremal DLR law is invariant under \((1,1)\) and \((1,-1)\).
 Consequently the entire DLR simplex is the convex hull of the \(2(r-2)\)
-laws in Theorem~B.
-\end{thmc}
+laws in Theorem~\ref{thm:B}.
+\end{theorem}
 
-Theorems A and B are proved in Sections~\ref{sec:1}--\ref{sec:8}
-independently of Section~\ref{sec:9}. Only Theorem C requires the
+Theorems~\ref{thm:A} and~\ref{thm:B} are proved in Sections~\ref{sec:1}--\ref{sec:8}
+independently of Section~\ref{sec:9}. Only Theorem~\ref{thm:C} requires the
 comparison of translated perimeters. No rate uniform as \(p\downarrow0\)
 is asserted.
 
@@ -236,6 +258,14 @@ including it in a rectangle with fixed exterior. A reflection in a coordinate ax
 \(G_z\) to \(G_{1-z}\), and transposition in either diagonal preserves it, directly by the
 three face formulas.
 
+\begin{lemma}[Unitary sweeps and rectangle tests]\label{lem:sweeps}
+The two edges of \(\Strip\) give unitary path sweeps along the two
+diagonals, including blocks with only one legal choice. Throughout the
+strip the contraction of a rectangle against four unit side vectors
+is bounded independently of its dimensions. The bound allows a fixed
+number of site projections or a projection on a horizontal row.
+\end{lemma}
+\begin{proof}
 Distinguish the local operator \(X_i(z)\), with one spectral argument, from the path sum
 \(X_m(a,b,c;x^2)\). Let \(X_i(z)\) act on an intermediate path height between fixed
 neighbors as \(W_z(a,b,c,d)\) from \(c\) to \(b\). For unequal neighbors it is \(s(1-z)\),
@@ -285,6 +315,7 @@ cancel.
 On a horizontal cylinder the four corner phases cancel in pairs. Thus an even periodic row
 is itself periodic in the imaginary direction. In particular the strip maximum principles
 below apply to bounded functions for each finite system.
+\end{proof}
 
 \section{The two row problems}\label{sec:2}
 
@@ -323,6 +354,14 @@ spectrum.
 
 \subsection{Local identities and folding}\label{sub:2.1}
 
+\begin{lemma}[Commutation and the reflected row]\label{lem:fold}
+The periodic rows form a commuting normal family. For the reflected
+double row \(D(v)\) constructed below, imaginary column offsets give a
+commuting family with \(D(v)=D(1-v)\) and \(D(v)^*=D(\bar v)\).
+At \(v=1/2\) a common offset \(iy\) gives
+\(D(1/2)=S_b S_c K(1/2+iy)^{2N}A_N^* A_N\).
+\end{lemma}
+\begin{proof}
 We work with ungauged \(W\) and use \(u,v\) as dimensionless spectral variables in the
 local identities. The braid identity is
 \[
@@ -414,6 +453,7 @@ Transposition of a double row, using crossing on both rows, reverses the offsets
 endpoint gauges telescoping. The equivalent choice \(1-v\) gives the same double row. Thus
 for imaginary offsets \(D(v)^*=D(\bar v)\). All products below can be computed in a common
 orthonormal eigenbasis.
+\end{proof}
 
 \subsection{A finite continuant}\label{sub:2.2}
 
@@ -441,6 +481,7 @@ Put \(C_0=I\). Equivalently, for \(q\ge2\),
  C_1(z)=T(z),\qquad
  C_q(z)=C_{q-1}(z)T(z+q-1)-d(z+q-2)C_{q-2}(z).
 \]
+\begin{lemma}[Termination and column zeros]\label{lem:continuant}
 We claim for \(1\le q\le r-1\) that
 \begin{equation}\label{eq:4}
  \begin{aligned}
@@ -451,6 +492,11 @@ We claim for \(1\le q\le r-1\) that
 \end{equation}
 Here and below the possible boundary poles have real parts in \(\frac12\ZZ\) and imaginary
 parts in \((L/2)\ZZ\), independent of \(N\).
+\end{lemma}
+\begin{proof}
+We pass a cup through the stack of Lemma~\ref{lem:fold} and compute
+the trace on the quotient. The column zeros then give the divisibility
+in~\eqn{4} even when offsets coincide.
 
 \paragraph{Cup passage.} A cup inserts two steps \(a,h,a\) with coefficient
 \(\sqrt{S_h/S_a}\) summed over legal \(h\). When passed across a column with arguments
@@ -618,9 +664,13 @@ To justify coalescence, on a small disk about any prospective zero fix a contour
 the zeros for all nearby offsets. The holomorphic quotients after clearing the fixed
 denominators converge there by Cauchy's formula from convergence on the contour. This also
 handles coincidence with a fixed boundary pole.
+\end{proof}
 
 \subsection{Bounds independent of the width}\label{sub:2.3}
 
+\begin{proof}[Proof of Proposition~\ref{prop:gap}]
+Use the common eigenbasis from Lemma~\ref{lem:fold} and the termination
+in Lemma~\ref{lem:continuant}.
 Take a common eigenline, with zero offsets in the periodic case and \(\delta_j=iy\) in the
 reflected case. Use the same letters for the scalar continuants. For \(1\le q\le r-3\) put
 \(z=w+(1-q)/2\) and
@@ -779,14 +829,18 @@ phases tending to one on the surviving entries. Thus a periodic row retains the
 alternating words and an open row from \(b,b\) to \(c,c\) retains exactly one. For the
 open row we use \(B_{bc}\to1\). At each fixed sufficiently large \(N\) these limits count
 the singular values near one and prove Proposition~\ref{prop:gap}.
+\end{proof}
 
-\paragraph{Trace norm.}
+\begin{lemma}[Trace norm after a logarithmic number of rows]\label{lem:trace}
 For a fixed \(x\) there is also a useful summability bound
 \begin{equation}\label{eq:7}
  \|V_N(z)^h\|_1\le C\quad(C_0\log N\le h\le C_1N)
 \end{equation}
 on closed interior substrips, with exponentially decaying complementary trace norm \(O(N^C
-q^h)\). Indeed at \(1/2+iy\) the row is Hermitian, so the sum of \(2m\)-th powers of its
+q^h)\).
+\end{lemma}
+\begin{proof}
+At \(1/2+iy\) the row is Hermitian, so the sum of \(2m\)-th powers of its
 singular values is the trace after exchanging the axes, at most
 \((r-1)^{2m}(1+Ce^{-cm})^N\). Take \(m\) a sufficiently large multiple of \(\log N\).
 
@@ -800,6 +854,7 @@ Indeed, interpolating each log modulus from this line to the nearer edge, then u
 Jensen's inequality, gives the display. Summing and rounding up the power gives a
 polynomial bound since \(\alpha\) stays bounded below. The gap absorbs this polynomial
 after another \(O(\log N)\) steps. This proves~\eqn{7}.
+\end{proof}
 
 \section{Local transport and a cut}\label{sec:3}
 
@@ -854,6 +909,14 @@ Inverse Fourier transformation gives a real odd integrable filter of rapid decay
 near zero by the sine integral, with arbitrary inverse powers at infinity by integration
 by parts).
 
+\begin{lemma}[Locality of the band transport]\label{lem:locality}
+The transport \(U_N\) carries the alternating subspace onto the
+periodic band of Proposition~\ref{prop:gap} and preserves the bond
+constraints. For a test \(O_A\) on \(A\), restricting the conjugation
+to an \(l\)-neighborhood costs at most
+\(C_k\|O_A\|(1+|A|)^2(1+l)^{-k}\) for every \(k\), also for a long block.
+\end{lemma}
+\begin{proof}
 In an eigenbasis with \(H_N\) eigenvalues \(\varepsilon_a\), the cross-gap entries are
 \((H_N')_{ab}/(\varepsilon_b-\varepsilon_a)\), so the band projection \(\Pi_N\) satisfies
 \(\Pi_N'=[D_N,\Pi_N]\). This follows by differentiating \([H_N,\Pi_N]=0\) and
@@ -891,7 +954,20 @@ restricted to an \(l\)-neighborhood with error \(C_k\|O_A\|(1+|A|)^2(1+l)^{-k}\)
 comparison omitted terms starting closer than \(l/2\) have diameter at least \(l/2\), and
 the more distant ones are summable by the commutator bound. This also applies to unions of
 intervals and to an arbitrary bounded test on a long block.
+\end{proof}
 \subsection{Separating intervals at prescribed sites}
+
+\begin{proposition}[Positive cut and interval vectors]\label{prop:cut}
+The relative transport at one cut has a norm limit on the Hilbert
+space of finite changes of the background. After reflection the coefficient
+matrix of the limiting vector at each recorded height is positive
+semidefinite. For fixed \(k\ge3\) and even \(m\), contracting \(k\)
+interval vectors with one factor \(d_i\) per shared cut label \(i\)
+reconstructs \(\Omega_{g,km}\) up to rapid error in \(m\).
+The interval vectors are orthonormal at fixed endpoint heights.
+\end{proposition}
+\begin{proof}
+We first separate the evolutions using Lemma~\ref{lem:locality}.
 For cut sites remove every generator interval containing a cut, obtaining
 \(U^{\mathrm{sep}}\). The relative evolution \((U^{\mathrm{sep}})^*U\) is generated by the
 omitted terms conjugated by \(U^{\mathrm{sep}}\). Per cut there are at most \(2l+1\)
@@ -976,6 +1052,7 @@ particular the limiting diagonal law at a site assigns \(a\) probability
 \(\sum_{a_i=a}d_i^2\). The construction also permits any normalized half test vector
 supported on changes within \(m/10\) of a cut with the indicated height and legal
 continuation.
+\end{proof}
 
 \section{A square with four cut vectors}\label{sec:4}
 
@@ -993,6 +1070,28 @@ the four edges in cyclic order and the recorded heights at the corners. Define
 \[
  Z_m(z)=\sum_{i,j,k,l}(d_i d_k)^{2-z}(d_j d_l)^{1+z} Q_z(i,j,k,l).
 \]
+Write \((\nu_1,\nu_2,\nu_3,\nu_4)=(i,j,k,l)\) in cyclic order.
+Split each corner weight equally between its two incident sides. The
+weighted versions of the four vectors of Proposition~\ref{prop:cut} are
+\[
+ \begin{gathered}
+ \Phi_s(z)=d_{\nu_s}^{\alpha_s(z)/2}d_{\nu_{s+1}}^{\alpha_{s+1}(z)/2}
+             \phi_{\nu_s\nu_{s+1}},\\
+ \alpha_1(z)=\alpha_3(z)=2-z,\quad \alpha_2(z)=\alpha_4(z)=1+z,
+ \end{gathered}
+\]
+with subscripts read modulo four. Their contraction against the square
+is exactly the corresponding summand of \(Z_m(z)\).
+\begin{lemma}[Four tangent vectors at the identity]\label{lem:tangents}
+The four contributions of \(\Phi_s'(0)\) to \(Z_m'(0)\) cancel
+after summation. The remaining derivative is
+\((1+|\log x|)O(m^{-\infty})\). For fixed \(x\), or for
+\(m\asymp x^{-\eta}\) with fixed \(\eta>0\), we have
+\(Z_m(z)=1+O(m^{-\infty})\) on compact interior sets and on bounded
+parts of both edges of the strip.
+\end{lemma}
+\begin{proof}
+Use the sweeps of Lemma~\ref{lem:sweeps} on the two edges.
 At \(\Re z=0\), fix \(i,k\). The input boundary is the orthogonal sum over \(j\) with
 coefficient \(d_j^{1+z}\), and the other boundary the corresponding sum over \(l\). Both
 have norm one. Sum over \(i,k\) with absolute weights \(d_i^2 d_k^2\). On the other edge
@@ -1000,6 +1099,13 @@ interchange the pairs. The finite sum is bounded on the closed strip for each \(
 three-lines applies. Thus \(|Z_m|\le1\) and \(Z_m(0)=Z_m(1)=1\) by the path identities.
 
 \paragraph{The derivative at the identity.}
+All retained \(d_i\) are positive. The four tangent vectors are
+\[
+ \Phi_s'(0)=\frac{(-1)^s}{2}\log\!\left(\frac{d_{\nu_s}}{d_{\nu_{s+1}}}\right)
+                 \Phi_s(0),\qquad s=1,2,3,4.
+\]
+By multilinearity their scalar multipliers add to
+\(\log d_j+\log d_l-\log d_i-\log d_k\).
 The number \(Z_m'(0)\) is rapid in \(m\), allowing a factor \(1+|\log x|\).
 Differentiation of the powers cancels exactly since at zero \(Q_0=\ind_{\{j=l\}}\). Indeed
 the log derivative of the powers then averages \(2\log d_j-\log d_i-\log d_k\) against
@@ -1080,8 +1186,14 @@ x|)\) by~\eqn{8}, and every retained \(|\log d|\) is \(O(m)\). In a disk of radi
 derivative bound. Move in by \(m^{-A}\), use Harnack with cost \(O(m^A)\), then return
 using this derivative bound, taking \(A\) as large as necessary. Finally
 \(|1-Z_m|^2\le2(1-\Re Z_m)\) gives the same rapid estimates for \(|1-Z_m|\).
+\end{proof}
 
-\paragraph{The imaginary period.}
+\begin{lemma}[The imaginary period and the cut levels]\label{lem:period}
+At fixed \(x\) the positive labels of the limiting cut have a
+common phase \(P_{a_i}d_i^{-\ii L}\). Their squared ratios satisfy~\eqn{9}.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:tangents} at the translate of zero by one period.
 At \(\ii L\), put \(p_i=P_{a_i}d_i^{-\ii L}\). By~\eqn{2} the corner phases are the only
 surviving factors in the sweep, so
 \[
@@ -1099,6 +1211,8 @@ recorded heights have the same parity, we obtain
  d_i^2/d_h^2=(E_{a_i}/E_{a_h}) x^k,\qquad
  k\in\ZZ,\quad (-1)^k=\ii^{a_i-a_h}.
 \end{equation}
+This gives the parity of the exponent as well as its integrality.
+\end{proof}
 We next determine how often each power occurs.
 
 \subsection{A matrix estimate, including absent levels}\label{sub:4.1}
@@ -1113,13 +1227,19 @@ factor \(d_i^{2-z}\). This defines a matrix \(M_a(z)\) by
 \]
 where the first corner denotes the two replacements just described. In its domain all
 changes are confined to the first \(\lfloor m/10\rfloor\) sites on a half path continuing
-as the background. Use real test vectors or complexify bilinearly. For each fixed
+as the background. Use real test vectors or complexify bilinearly.
+
+\begin{lemma}[Half-path matrix including absent levels]\label{lem:matrix}
+For each fixed
 \(0<s<1\) we claim, in operator norm,
 \begin{equation}\label{eq:10}
  M_a(s)=\sum_{i:a_i=a} d_i^s |v_i\rangle\langle v_i|+O(m^{-\infty}),
 \end{equation}
 where \(v_i\) are the truncated orthonormal half vectors. The bound holds also along the
 power relation between \(m\) and \(x\) just specified.
+\end{lemma}
+\begin{proof}
+We use the boundary estimates for \(Z_m\) in Lemma~\ref{lem:tangents}.
 
 At \(\Re z=0\) the earlier norm argument applies with these two unit tests. At \(z=1+iy\)
 fix \(j,l\). In the sweep from top-left to right-bottom, the sector \(a\) is one
@@ -1146,9 +1266,11 @@ the first argument and \(\|\mathcal D(1+iy)\|_{\hs}=1\). Consequently
 For any scalar unit pairing of the difference in~\eqn{10}, the strip bound is two and on
 \(1+i[-1,1]\) it is rapid. The maximum principle for the log modulus, using the positive
 harmonic measure of that interval, proves~\eqn{10} uniformly over the tests.
+\end{proof}
 
 \subsection{Reading the multiplicities at the cold endpoint}\label{sub:4.2}
 
+\begin{proposition}[Path multiplicities at the cut]\label{prop:paths}
 Take \(m\) to be the nearest even integer to \(x^{-1/40}\) and fix \(0<s<1/10\). The
 following second estimate is on that same half space. In the ordinary path basis it reads
 \begin{equation}\label{eq:11}
@@ -1156,6 +1278,14 @@ following second estimate is on that same half space. In the ordinary path basis
  x^{s D(h)/2}+O(x^{1/4}),\qquad
  D(h)=\sum_{j\ge1} j\ind_{h_{j-1}\ne h_{j+1}} .
 \end{equation}
+For every \(0<x<1\), the positive limiting values \(d_i^2/E_{a_i}\)
+at height \(a\) are \(M(x)x^{D(h)}\), once for each legal half path
+starting at \(a\) with the prescribed alternating tail. Here \(M(x)\)
+is the maximum of \(d_i^2/E_{a_i}\) for this tail. The transported one-site law is \(q^{b,c}\).
+\end{proposition}
+\begin{proof}
+We compare the operator in Lemma~\ref{lem:matrix} with the diagonal
+path weights, then use Lemma~\ref{lem:period} to continue the exponents.
 We give the bounds since norm convergence without a rate would miss higher multiplicities.
 
 The leading unit half vector, with sign chosen towards the background, is within
@@ -1218,7 +1348,17 @@ have proved
 \]
 Normalization determines \(M(x)\) and gives the claimed one-site probabilities in the
 transported state.
+\end{proof}
+
 \subsection{Separation of the labels and the truncation error}
+
+\begin{lemma}[Separation of the ordered phases]\label{lem:means}
+Within each checkerboard class the pairs of sublattice means
+distinguish the ordered backgrounds, including at \(x=0\). At
+\(0<x<1\) the one-site means for fixed parity of \(b\) increase
+strictly with \(\min(b,c)\).
+\end{lemma}
+\begin{proof}
 To distinguish the ordered states we use both sublattices. For edges \((b,c)\) with the
 parity of \(b\) fixed, the index \(j=\min(b,c)\) runs from \(1\) to \(r-2\) and determines
 the ordered pair. Going backwards at path step \(k\) preserves this edge index or switches
@@ -1247,7 +1387,14 @@ The means are therefore strictly ordered within each parity. The two parity supp
 disjoint. At \(x=0\) the pair of sublattice means is simply \((b,c)\), so the pairs remain
 separated there as well. We retain the checkerboard class as a discrete part of the label.
 All comparisons of mean pairs below are within that class.
+\end{proof}
 
+\begin{lemma}[Uniform path tail]\label{lem:tail}
+For every legal terminal edge \(b\sim c\), every \(0<x<1\) and
+every even \(m\ge0\), the total variation distance between \(q_m^{b,c}\)
+and \(q^{b,c}\) is at most \(C_x x^{m+1}/(1-x)\), with \(C_x\) as in~\eqn{12}.
+\end{lemma}
+\begin{proof}
 There is also a direct uniform tail bound. Given the two terminal heights, specifying the
 set of straight steps determines the path backwards. The omitted paths have a straight
 step beyond \(m\). Dropping the legality constraint on the set of straight steps and
@@ -1261,6 +1408,7 @@ the variation error after normalization is bounded by
  C_x x^{m+1}/(1-x),\qquad C_x=\frac{\max E_a}{\min E_a}\prod_{j\ge1}(1+x^j).
 \end{equation}
 Here and below heights in a maximum or minimum range over \(1,\ldots,r-1\).
+\end{proof}
 
 \section{A prescribed row and its phase}\label{sec:5}
 
@@ -1272,7 +1420,10 @@ with the two heights exchanged. Let
  \sigma_g=-\tfrac14\log B_{bc},\qquad a_n=\|\Pi v_g\|.
 \]
 The order of the pair does not affect \(B\) since the two open rows at the middle are
-adjoints. We call \(V_n(z)^h v_g\) a cap of depth \(h\). Our two estimates are
+adjoints. We call \(V_n(z)^h v_g\) a cap of depth \(h\).
+
+\begin{proposition}[Phase selected by a fixed row]\label{prop:phase}
+The band overlap and cap norm satisfy
 \begin{equation}\label{eq:13}
  a_n=e^{-\sigma_g n}(1+O(e^{-cn})),\qquad
  \|V_n(t)^h v_g\|\le e^{-\sigma_g n+o(n)}
@@ -1292,6 +1443,10 @@ the projection onto words misclassified on the chosen segment this gives
  \|\ind_{\{J\ne g\}}P^h v_g\|\le e^{-\sigma_g n-c_\beta n}
  \qquad (h\asymp n,\ 2\mid h).
 \]
+\end{proposition}
+\begin{proof}
+We use both parts of Proposition~\ref{prop:gap}. The open row fixes the
+size of the overlap. Lemma~\ref{lem:means} separates the possible labels.
 
 \paragraph{Rotation of the cylinder.} First consider \(z=1/2+iy\). Hermiticity and
 interchanging axes give the exact identity
@@ -1394,15 +1549,23 @@ the asserted gain at the desired point. Its rate is bounded below by the middle-
 times a fixed harmonic mass, up to an arbitrarily small loss. This explains why the rate
 for fixed \(\beta\) can be chosen independently of the positive depth fraction. This use
 of independent arguments avoids multiplying the surface rate by a harmonic weight.
+\end{proof}
 
-\paragraph{The resulting basis.}
+\begin{proposition}[The ordered basis of the periodic band]\label{prop:basis}
 For \(h\asymp n\) one also has
 \begin{equation}\label{eq:15}
  P^h v_g=a_n(u_{g,n}+O(e^{-cn})),\qquad
  u_{g,n}=\Pi v_g/a_n
 \end{equation}
-at even depths, by applying~\eqn{13} halfway and then the gap. The same holds for the
-transpose. In particular \(u_{g,n}\) is exponentially close to a nonnegative unit vector,
+at even depths. The same holds for the transpose.
+After an exponentially small orthonormalization respecting shifts and
+reflections, the columns \(u_{g,n}\) agree up to sign and rapid norm
+error with \(\Omega_{g,n}\).
+\end{proposition}
+\begin{proof}
+Apply~\eqn{13} halfway and then the gap to obtain~\eqn{15} and its
+transpose version. Proposition~\ref{prop:phase} gives the row tests.
+In particular \(u_{g,n}\) is exponentially close to a nonnegative unit vector,
 and different labels have exponentially small overlaps by the row tests. If \(U\) has
 columns \(u_{g,n}\), replace it by \(U(U^TU)^{-1/2}\) and continue to write \(u_{g,n}\)
 for the columns. This changes it by exponentially little and respects shifts and
@@ -1425,6 +1588,7 @@ Indeed, if \(g'\ne g\), insert the two complementary label projections in \(\lan
 u_{g',n},\Omega_{g,n}\rangle\). Each term is rapid by one of the two concentration
 estimates. Since the two families span the same fixed-dimensional space, the claim
 follows.
+\end{proof}
 
 \section{Plane limits and a boundary tensor estimate}\label{sec:6}
 
@@ -1445,6 +1609,8 @@ product test.
 
 \subsection{Phase tests on tori}\label{sub:6.1}
 
+\begin{proof}[Construction of the plane laws in Theorem~\ref{thm:A}]
+We combine Lemma~\ref{lem:trace} with the basis of Proposition~\ref{prop:basis}.
 For \(z\) in a fixed closed interior substrip, a gap of \(d\) rows in a trace on a
 torus of comparable even periods can be replaced by
 \begin{equation}\label{eq:16}
@@ -1503,10 +1669,12 @@ These consistent probabilities give DLR laws since a distant label test can be k
 outside any fixed specification. Both diagonal translations preserve the labels, so the
 limiting laws have both diagonal periods. A one-row test has matrix element in \(u_{g,n}\)
 alone. Replacing that vector by the signed \(\Omega_{g,n}\) and taking the limit gives the
-single-site law of Theorem~A by Sections~\ref{sec:3}--\ref{sec:5}.
+single-site law of Theorem~\ref{thm:A} by Sections~\ref{sec:3}--\ref{sec:5}.
+In particular the cut weights used here are those of Proposition~\ref{prop:paths}.
+\end{proof}
 
 \paragraph{Separated windows and complex parameters.}
-We will use the following additional consequence. For two fixed windows separated
+For Proposition~\ref{prop:tensor} we need the following consequence. For two fixed windows separated
 horizontally by a positive fraction of the circumference, with the complementary gap also
 of positive fractional length, their conditional joint moment factors to exponential
 accuracy. Use~\eqn{16} in the horizontal direction with a distant column label in one gap.
@@ -1536,7 +1704,7 @@ the slit. This argument uses no positivity at complex parameter.
 
 \subsection{An estimate with all exterior indices retained}\label{sub:6.2}
 
-\begin{proposition}[A signed boundary estimate]\label{prop:tensor}
+\begin{proposition}[Signed boundary tensor estimate]\label{prop:tensor}
 Fix \(t,x\) and a bounded local observable \(f\), allowing its position to vary.
 In a square of side \(m\) place the empirical label \(J\) on a horizontal segment of
 length at least \(\beta m\). Suppose the segment and the window are at distances at least
@@ -1644,11 +1812,21 @@ giving~\eqn{17} after decreasing \(c\).
 An absolute exponential bound on the signed inner tensor will be useful only after we
 recover the common surface factor of the numerator and denominator. We use a thin frame to
 recover this factor and a second, thicker frame to read the phase. Write \(Z_n^g\) for the
-sum with every perimeter height prescribed by \(g\), using \(G_t\). For even \(n\),
+sum with every perimeter height prescribed by \(g\), using \(G_t\).
+
+\begin{proposition}[Surface cost of four pinned sides]\label{prop:surface}
+For even \(n\),
 \begin{equation}\label{eq:19}
  Z_n^g=\exp(-4\sigma_g n+o(n)).
 \end{equation}
 The same estimate holds for bounded changes of the sides.
+For an insertion supported in the square enclosed by the thin frame the upper bound
+is~\eqn{20}.
+\end{proposition}
+\begin{proof}
+We estimate each strip by Proposition~\ref{prop:phase}. For the lower
+bound we use the near equality of Lemma~\ref{lem:tangents} and the
+basis comparison in Proposition~\ref{prop:basis}.
 
 \paragraph{Upper bound with a thin frame.}
 Take a frame of thickness \(w=4\lceil\sqrt n/4\rceil\) and inner side \(m=n-2w\). For a
@@ -1749,8 +1927,13 @@ one row to the even-depth estimate, using the shift on the band and changing the
 label accordingly. Short-end closures still have the same parity along opposite ends
 because the inner side is even. The corner rectangles have side lengths differing by
 bounded amounts, to which the same collar proof applies.
+\end{proof}
 
-\paragraph{Reading the phase and removing the frame.}
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+To read the phase, we combine the relative estimate of
+Proposition~\ref{prop:surface} with the absolute estimate of
+Proposition~\ref{prop:tensor}. The wrong-label bound in
+Proposition~\ref{prop:phase} permits a second choice of frame thickness.
 Take a row segment of length at least \(n/3\) in the middle of the horizontal span at even
 depth \(d\sim\delta n\) from the top, with \(\delta>0\) small. Read the label in plane
 coordinates. The probability that this label differs from \(g\) is exponentially small in
@@ -1777,9 +1960,10 @@ estimates give
 Use a side away from the test window and take \(\delta\) less than half its fractional
 clearance. The window and the segment then satisfy~\eqn{17} inside the thin frame. The
 finitely many pattern indicators on a fixed window give the total variation assertion of
-Theorem~A. For odd \(n\) use the even inner square with bounded depth adjustments as
+Theorem~\ref{thm:A}. For odd \(n\) use the even inner square with bounded depth adjustments as
 above, keeping the depth on the observation side even.
 
+The remaining error comes from Lemma~\ref{lem:tail}.
 The inner square has now been removed. Return to the notation \(m\) for the independent
 even path cutoff. Combining the one-site estimate at \(v\) with~\eqn{12} gives
 \begin{equation}\label{eq:21}
@@ -1787,11 +1971,19 @@ even path cutoff. Combining the one-site estimate at \(v\) with~\eqn{12} gives
  \le C e^{-\gamma n}+ C_x x^{m+1}/(1-x).
 \end{equation}
 The constants can be maximized over the finitely many backgrounds for fixed parameters.
-This proves Theorem~A.
+This proves Theorem~\ref{thm:A}.
+\end{proof}
 
 \section{Periodic measures and extremality}\label{sec:8}
 
 \subsection{Periodic exhaustion}
+
+\begin{proposition}[Exhaustion of periodic DLR laws]\label{prop:periodic}
+Every periodic DLR law belongs to the convex hull of the laws
+\(\mu_g\) constructed in Section~\ref{sub:6.1}.
+\end{proposition}
+\begin{proof}
+We apply Proposition~\ref{prop:tensor} simultaneously on disjoint tile interiors.
 Fix \(f\) near the center of a square and use a segment at a fixed fractional depth as
 in~\eqn{17}. The signed observable and its exceptional perimeter event are
 \[
@@ -1836,8 +2028,16 @@ The same label can be used for a fixed finite list of local tests. Sending first
 infinity and then \(\eta\) to zero gives simultaneous approximation by mixtures. Taking a
 subsequence in the finite simplex and increasing the test lists proves periodic
 exhaustion.
+\end{proof}
 
 \subsection{Tail triviality of each ordered law}
+
+\begin{proposition}[Tail triviality and extremality of the ordered laws]\label{prop:extreme}
+The laws \(\mu_g\) are mutually singular and tail trivial. Each is
+extremal among all DLR laws, and its weight in any mixture of the
+ordered laws is uniquely determined.
+\end{proposition}
+\begin{proof}
 For extremality, first note that in \(\mu_g\) long row segments select \(g\) with
 probability tending to one. For example the one-row laws are the limits of the diagonal
 laws of \(u_{g,n}\), hence of \(\Omega_{g,n}\), with summable covariances by locality. The
@@ -1873,7 +2073,15 @@ algebra, hence tail triviality. For a decomposition \(\mu_g=a\nu_1+(1-a)\nu_2\) 
 laws with \(0<a<1\), the same conditional kernel is valid under both components. Their
 bounded densities relative to \(\mu_g\) transfer the \(L^1\) convergence to each
 component, so both agree with \(\mu_g\) on every local test. This proves extremality in
-the full simplex and completes Theorem~B.
+the full simplex.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+The diagonal periods give periodicity of each \(\mu_g\).
+Proposition~\ref{prop:periodic} gives existence of the mixture.
+Proposition~\ref{prop:extreme} gives uniqueness, distinctness and
+extremality in the full simplex.
+\end{proof}
 
 \section{Arbitrary exteriors}\label{sec:9}
 
@@ -2008,6 +2216,14 @@ where the scalar quotient stands for \(\sum_{j=0}^{k-1}(I-WW^T/B)^j/B\) and
 
 \subsection{A common part on an annulus}\label{sub:9.2}
 
+\begin{proposition}[Perimeter overlap for arbitrary exterior conditions]\label{prop:overlap}
+Let a DLR law be supported on one checkerboard class. For
+\(d=(1,1)\) or \((1,-1)\), compare the laws of the perimeter of
+\([-k,k]^2\) and its translate by \(d\), indexing both by the
+original perimeter. Their common mass, the sum of the pointwise
+minima, has positive limit superior as \(k\to\infty\).
+\end{proposition}
+\begin{proof}
 Work in one checkerboard class, which is tail measurable since the parity at a single
 distant site determines it. The class is preserved by both diagonal translations. Let
 \(S_i\) be the perimeter of \([-i,i]^2\), \(\pi_i\) its marginal under a DLR law in this
@@ -2179,8 +2395,10 @@ shift commutes with its row,
 \]
 But~\eqn{23} and the retained endpoint mass give \(\mathcal C(\mathsf M^2)\ge
 c_m\kappa/2\). This is the required contradiction.
+\end{proof}
 
-\paragraph{Diagonal periods.}
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+We apply Proposition~\ref{prop:overlap} separately to the two diagonal shifts.
 An extreme DLR law has trivial tail, since conditioning on a nontrivial tail event would
 decompose it into two DLR laws. In particular it is supported on one checkerboard class.
 Its translates are also extreme. If its translate differed, the conditional expectations
@@ -2194,9 +2412,15 @@ periods.
 
 The DLR set is compact and convex by the finite-alphabet local equations. By the
 Krein--Milman theorem it is the closed convex hull of its extreme points. The two diagonal
-periods generate an index-two sublattice. Theorem~B therefore puts every extreme point
-among the \(\mu_g\), whose finite convex hull is closed. This proves Theorem~C.
-\hfill\(\square\)
+periods generate an index-two sublattice. Theorem~\ref{thm:B} therefore puts every extreme point
+among the \(\mu_g\), whose finite convex hull is closed. This proves Theorem~\ref{thm:C}.
+\end{proof}
+
+\begin{proof}[Proof of the Main Theorem]
+Theorem~\ref{thm:A} gives the map. Lemma~\ref{lem:means} recovers the ordered
+pair within its checkerboard class. By Theorems~\ref{thm:B} and~\ref{thm:C}
+the image consists of all extreme points, and the mixture is unique.
+\end{proof}
 
 \section*{Scope of the finite checks}
 The companion program uses the Python standard library. For \(r=6,7\)
@@ -2226,8 +2450,8 @@ It also treats the finite square law and its conditional weights.
 The real inversion and braid calculations assume the four-variable
 Riemann relation for the theta product. The truncation proof uses no
 such assumption. The physical square error in~\eqn{21} and the Gibbs
-classification remain analytic arguments. None of the three theorems,
-two propositions or the lemma is formalized in full.
+classification remain analytic arguments. None of Theorems~\ref{thm:A}--\ref{thm:C},
+Propositions~\ref{prop:gap} and~\ref{prop:tensor} or Lemma~\ref{lem:move} is formalized in full.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
