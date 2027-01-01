@@ -1,51 +1,58 @@
 # Local height probabilities and Gibbs measures for the ABF model in regime III
 
-Peiwei Wu, Qian Peng
+[Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)
 
-First release December 30, 2026 · Source revision 1.1.0
+Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-Qian Peng is the corresponding author (qianpeng@student.unimelb.edu.au).
+[Manuscript source](main.tex) · [Concept DOI](https://doi.org/10.5281/zenodo.25766211) · [Repository](https://github.com/zxcipo753/abf-rsos-regime-iii-exact-height-probabilities-gibbs-classification)
 
-[Concept DOI](https://doi.org/10.5281/zenodo.25766211) · [First deposit](https://doi.org/10.5281/zenodo.25766212) · [Repository](https://github.com/zxcipo753/abf-rsos-regime-iii-exact-height-probabilities-gibbs-classification)
-
-**Version of the paper.** The revised paper is in [main.tex](main.tex), including the bibliography. The enclosed [main.pdf](main.pdf) is the published [1.0.2 edition](https://doi.org/10.5281/zenodo.25789575). It covers r ≥ 6 and fixed windows. The source revision has not been typeset or deposited.
+First release 30 December 2026 · Source revision 1.1.0 dated 1 January 2027
 
 ## Results
 
-For the Andrews–Baxter–Forrester restricted solid-on-solid model in regime III, the extremal DLR measures correspond to the 2(r − 2) ordered pairs of adjacent heights, for every integer r ≥ 3, 0 < p < 1 and 0 < u < π/r. At r = 3 the two checkerboards are forced.
+For the Andrews–Baxter–Forrester model in regime III, the extremal Gibbs measures correspond to the 2(r − 2) ordered adjacent height pairs. The result holds for every integer r ≥ 3, 0 < p < 1 and 0 < u < π/r. At r = 3 the two checkerboards are forced.
 
-* **Theorem A** gives exponential convergence in total variation on the whole inner square at positive fractional distance from the boundary. A legal change at s perimeter sites costs at most an additional factor exp(Cs) in the bound. Exponential convergence persists if at most ηn perimeter heights are legally changed, for a sufficiently small η depending on the parameters and the clearance. The one-site law is the normalized ABF series, with the ordered pair reversed on the other sublattice.
-* **Theorem B** gives the periodic simplex, full extremality and exponential convergence in mean total variation conditional on the exterior in each phase. Proposition 8.3 bounds the correlation of square-integrable functions on separated half-planes within a phase. It gives an upper bound on the decay factor without an attainment claim.
-* **Theorem C** gives both diagonal periods for every extremal DLR law. Only this step uses the annulus argument in Section 9.
+* **Theorem A** gives exponential convergence in total variation on the whole inner square at fixed positive fractional clearance. Changing s perimeter heights legally costs a factor of at most exp(Cs) in the bound. This allows a sufficiently small positive fraction of changes. The one-site law is the normalized ABF series, with the pair reversed on the other sublattice.
+* **Theorem B** identifies the periodic simplex and proves full extremality and exponential convergence in mean conditional variation within each phase. Proposition 8.2 gives a correlation bound for square-integrable functions on separated half-planes.
+* **Theorem C** gives both diagonal periods for every extremal Gibbs law. Every DLR law has a unique representation by the ordered phases.
+* **Theorem D** gives a single mixture for all concentric windows of integer radius 0 ≤ a < R, for any distribution of admissible boundary data. The error is at most C(a + 1)/√R and the weights preserve checkerboard probabilities. At r = 4 and isotropy the worst distance to any mixture has order min(1, a/√R) for 1 ≤ a < R.
+* **Proposition 10.6** orders the phases within a checkerboard class. With weights chosen for the center alone, the worst error is exp(−Θ(R)) at r = 4, 5 throughout the physical parameter range.
 
-Equation (21) separates the side length n in faces from the independent even path cutoff m. At fixed x the path error is asymptotic to a positive multiple of x^(m+1) for every terminal edge on a nonconstant initial sublattice. It is zero on a frozen sublattice.
+Section 10 constructs the mixture by examining perimeters from the outside in. Its finite-volume upper bound implies the full classification by compactness. The lower bound uses a direct calculation of two spin means on opposite sides of an Ising interface.
 
-## Formalization and scope
-
-The separate [Stage-1 Lean 4 companion](https://github.com/zxcipo753/abf-rsos-regime-iii-exact-height-probabilities-gibbs-classification/releases/download/v1.0.1/Abf-lean4-stage1-v101.tar.gz) has SHA-256 `64ecfbd58145c2c76fc3374b4644a9ff3326948d1ead5297d6a338cfca7f07aa`. Its `verification.json` identifies the 1.0.0 and 1.0.1 files. Its line numbers and recorded runs refer to those editions. The proofs cover the unchanged bound (12) for every legal terminal edge, even cutoff including zero and 0 < x < 1. The finite square results assume r ≥ 6. The real inversion and braid calculations assume the four-variable Riemann relation for the theta product. The path bound is independent of that hypothesis.
-
-The spectral estimates, sharp path asymptotics, physical convergence in (21), identification of the plane law, perimeter stability, conditional variation, correlation bound and DLR classification are analytic. None of Theorems A–C is fully formalized. See the archive's `SCOPE.md` for the individual statements.
+The physical side length n and the even path cutoff m are independent. At fixed x the path error is asymptotic to a positive multiple of x^(m+1) on a nonconstant initial sublattice and vanishes on a frozen one. For fixed r ≥ 4 the worst error over x and the terminal edge is exp(−Θ(√m)).
 
 ## Finite checks
 
-Use Python 3.8 or later with the standard library. Check the supplied files before any local build changes the PDF checksum.
+Run [verify.py](verify.py) with Python 3.8 or later and the standard library.
 
 ```sh
-shasum -a 256 -c SHA256SUMS.txt
 python3 -I -B -W error verify.py
 python3 -O -I -B -W error verify.py
 python3 -I -B -W error verify.py --tables
 ```
 
-The integer checks include forced paths for r = 3. For r = 4, 5, 6, 7 they cover quotient dimensions, path counts through energy 12, single late straight steps through position 8, parity, reflection, visit counts and sample boundary extensions. Floating-point tests cover local identities, small transfer matrices, the strip kernel, a rotated cylinder, square contractions, path probabilities and the surface series. These tests are independent of the analytic proofs.
+Integer checks cover forced paths at r = 3, quotient dimensions, path coefficients through energy 12, late straight steps, reflection, parity, sweep visits and sample cone extensions. At r = 4 through 10 the program also checks rational matching products, ordered minors and the exceptional two-height inequality. It tests the arithmetic of the dyadic scales separately.
 
-For r = 6, boundary (1, 2), p = 0.011 and u/(π/r) = 0.368, the central probability of height 1 is 0.895338457 at n = 12. The path values are 0.761880983 at m = 12 and 0.761880978 at m = 96.
+Numerical tests include the face and folded-end identities, transfer matrices, a pinned cylinder, the Green kernel and product, square contractions and surface comparisons. At r = 4 the two-spin calculation is checked against direct transfer on Ising squares of radii 1, 2 and 3. The analytic proofs establish the uniform and infinite-volume results.
 
-The checksum manifest covers the source, the 1.0.2 PDF, the verifier, this README, CITATION.cff and .zenodo.json. The preprint is licensed under CC BY 4.0.
+For r = 6, boundary (1, 2), p = 0.011 and u/(π/r) = 0.368, the program checks these central probabilities of height 1.
 
-## Version history
+| Calculation | Parameter | Probability |
+| --- | --- | ---: |
+| Physical square | n = 12 | 0.895338457 |
+| Path sum | m = 12 | 0.761880983 |
+| Path sum | m = 96 | 0.761880978 |
 
-* 1.1.0 extends the parameter range and the window estimate, treats perimeter perturbations, gives the leading path error and a logarithmic remainder for the pinned surface cost, and quantifies dependence within a phase.
-* 1.0.2 organizes the arguments into named statements and adds a dependency roadmap.
-* 1.0.1 records the scope of the formal companion.
+## Revision history
+
+* 1.1.0 adds the simultaneous mixture bound, its sharp Ising example, the optimal one-site comparison at r = 4, 5 and the uniform path estimate.
+* 1.0.3 extends the parameter and window ranges, treats perimeter changes and gives the leading path error, the logarithmic surface remainder and a correlation bound. 1.0.3 was released on GitHub only. The preceding Zenodo release was [1.0.2](https://doi.org/10.5281/zenodo.25789575).
+* 1.0.2 organizes the proofs into named statements.
 * 1.0.0 is the first release.
+
+The preprint is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## AI Disclosure
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.

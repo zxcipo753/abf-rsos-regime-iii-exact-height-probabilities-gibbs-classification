@@ -12,11 +12,11 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "version": "1.0.3",
+  "version": "1.1.0",
   "publication_date": "2026-12-30",
   "license": "cc-by-4.0",
   "access_right": "open",
-  "description": "For the Andrews–Baxter–Forrester model in regime III, the extremal Gibbs measures correspond to the 2(r − 2) ordered pairs of adjacent heights for r ≥ 3, 0 < p < 1 and 0 < u < π/r. This revision treats the whole interior at positive fractional clearance, allows a small fraction of legal perimeter changes, gives sharp path truncation asymptotics and bounds dependence in each phase. The separately archived Stage-1 Lean 4 proofs cover the path upper bound (12) for every legal terminal edge and finite square conditioning for r ≥ 6. Real inversion and braid calculations in the companion assume the four-variable Riemann relation. The physical limit, sharpness and Gibbs classification are proved analytically.",
+  "description": "First released on 2026-12-30 (v1 DOI: 10.5281/zenodo.25766212); expanded on 2027-01-01 to include simultaneous mixture bounds, sharp Ising examples, optimal one-site comparisons at r = 4, 5, and uniform path estimates (v1.1.0). For the Andrews–Baxter–Forrester model in regime III, the extremal Gibbs measures correspond to the 2(r − 2) ordered pairs of adjacent heights for integer r ≥ 3, 0 < p < 1 and 0 < u < π/r. Alternating boundaries select a phase exponentially fast on the whole interior at positive fractional clearance, even after a small fraction of legal perimeter changes. Under arbitrary admissible boundary conditions, one mixture approximates all concentric windows of radius 0 ≤ a < R within C(a + 1)/√R in total variation. For r = 4 at isotropy the worst distance to a mixture has order min(1, a/√R) for 1 ≤ a < R. With weights chosen for the center alone, the worst error is exponentially small in R for r = 4, 5. The paper also gives the one-site law, sharp path truncation estimates and bounds on dependence within each phase.",
   "keywords": [
     "Andrews–Baxter–Forrester model",
     "restricted solid-on-solid models",
@@ -27,15 +27,14 @@
   "contributors": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485",
       "type": "ContactPerson",
-      "email": "qianpeng@student.unimelb.edu.au"
+      "orcid": "0009-0009-2486-2485"
     }
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25766211",
-      "relation": "isVersionOf",
+      "identifier": "10.5281/zenodo.25789575",
+      "relation": "isNewVersionOf",
       "scheme": "doi"
     },
     {

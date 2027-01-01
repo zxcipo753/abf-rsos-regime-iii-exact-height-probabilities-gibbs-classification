@@ -5,8 +5,9 @@ import cmath
 import math
 import sys
 from collections import Counter, defaultdict
+from fractions import Fraction
 from functools import lru_cache
-from itertools import product
+from itertools import combinations, product
 
 pi = math.pi
 exp = cmath.exp
@@ -280,6 +281,30 @@ class Model:
             prev, scale = scale, scale * norm(V) + abs(dd) * prev
         require(norm(C1) <= 1.0e-10 * scale, lambda: (self.r, norm(C1) / scale))
 
+    def end_cups(self, b, c):
+        """Test the two different end contractions before dividing by the swap."""
+        v = 0.137 + 0.082j
+        xi = (c - b) / 2
+        heights = adj(self.r, b)
+        weight = lambda a: (self.s(a) / self.s(b)) ** 0.5
+        H = lambda a, z: self.Hbd(b, a, z, xi)
+        U = prod(self.s(v + e * xi) * self.s(v - e * (b + xi)) for e in (-1, 1))
+        for a in heights:
+            right = sum(
+                H(a, v) * H(e, v + 1) * self.W(-2 * v, a, b, b, e) * weight(e)
+                for e in heights
+            )
+            left = sum(
+                weight(e) * H(e, 1 - v) * H(a, -v) * self.W(2 * v, e, b, b, a)
+                for e in heights
+            )
+            near(right, weight(a) * self.s(2 * v + 2) * U)
+            near(left, weight(a) * self.s(2 - 2 * v) * U)
+            near(
+                left * right / (weight(a) ** 2 * self.rho(2 * v)),
+                self.detfactor(v, [], b, c),
+            )
+
     def folded(self):
         r = self.r
         delta = [0.029j, -0.113j, 0.057j, 0.09j]
@@ -289,6 +314,7 @@ class Model:
         )
         for b in self.H:
             for c in adj(r, b):
+                self.end_cups(b, c)
                 T = lambda z, b=b, c=c: self.D(z, b, c, delta)
                 d = lambda z, b=b, c=c: self.detfactor(z, delta, b, c)
                 self.hierarchy(T, d)
@@ -441,6 +467,49 @@ def pathcheck(model):
                         require(u[a] * v[d] > u[d] * v[a])
 
 
+def matching_check():
+    """Integer-scaled W_m, omitting the common positive row factors E_a."""
+    for r, parity in product(range(4, 11), (0, 1)):
+        edges = [(i, i + 1) if i % 2 == parity else (i + 1, i) for i in range(1, r - 1)]
+        heights = sorted({b for b, _ in edges})
+        counts = [hist(r, b, c, 8, 36) for b, c in edges]
+        for x, y in ((1, 2), (2, 3), (9, 10)):
+            W = [[int(a == b) for b, _ in edges] for a in heights]
+            for step in range(1, 33):
+                # At an odd step a move keeps c fixed, at an even step b.
+                same = step % 2
+                M = [
+                    [y**step if u == v else x**step if u[same] == v[same] else 0
+                     for u in edges]
+                    for v in edges
+                ]
+                W = mm(W, M)
+                if step == 8:
+                    for a, row in zip(heights, W):
+                        for val, col in zip(row, counts):
+                            expected = sum(col[a, k] * x**k * y**(36 - k) for k in range(37))
+                            require(val == expected, (r, a, x, y, "matching"))
+                if step % 2 == 0 and len(heights) == 2:
+                    for i, (b, c) in enumerate(edges[1:-1], 1):
+                        def minor(u):
+                            j, k = sorted((i, edges.index(u)))
+                            return W[0][j] * W[1][k] - W[0][k] * W[1][j]
+
+                        A, C = minor((2 * c - b, c)), minor((b, 2 * b - c))
+                        require(y * A > x * C >= 0, (r, b, c, step, x, y))
+            for a, b in combinations(W, 2):
+                for i, j in combinations(range(len(edges)), 2):
+                    require(a[i] * b[j] > b[i] * a[j])
+            for a, b, c in combinations(W, 3):
+                for i, j, k in combinations(range(len(edges)), 3):
+                    det = (
+                        a[i] * (b[j] * c[k] - b[k] * c[j])
+                        - a[j] * (b[i] * c[k] - b[k] * c[i])
+                        + a[k] * (b[i] * c[j] - b[j] * c[i])
+                    )
+                    require(det > 0, (r, i, j, k, x, y))
+
+
 def normalize(v):
     Z = sum(v)
     require(Z > 0)
@@ -536,7 +605,11 @@ def squares(M):
             near(ur, z)
             row = [physical(M, b, c, n, t)[0] for n in (2, 4, 6, 8, 10, 12)]
             target = pathvec(M, b, c, 96)
-            # This is a diagnostic, never an assertion of the limit.
+            if (M.r, b, c) == (6, 1, 2):
+                example = (row[-1][1], pathvec(M, b, c, 12)[1], target[1])
+                printed = ("0.895338457", "0.761880983", "0.761880978")
+                require(tuple(f"{x:.9f}" for x in example) == printed, example)
+            # The last TV column is diagnostic, never an assertion of the limit.
             if TABLES:
                 print(
                     b, c, "|", *(f"{v[b]:.9f}" for v in row), "|", f"{tv(row[-1], target):.5g}"
@@ -668,8 +741,150 @@ def stripcheck():
                 require(2 * v - 1.0e-14 <= g <= 3 * v)
 
 
+def correlation_check(model):
+    """Half-period Green sum and the paired isotropic product."""
+    a = model.p ** (model.r / 4)
+    near(a, math.exp(-pi * model.L / 2))
+    # Pair the terms j and -1-j at y=L/2. Use the reciprocal cosh to
+    # avoid loss of precision in the logarithm at large j.
+    log_q = 0.0
+    product_q = 1.0
+    for j in range(1, 17):
+        u = 1 / math.cosh(pi * (j - 0.5) * model.L)
+        log_q -= 2 * (math.log1p(u) - math.log1p(-u))
+        w = a ** (2 * j - 1)
+        product_q *= ((1 - w) / (1 + w)) ** 4
+    near(math.exp(log_q), product_q)
+
+
+def scale_check():
+    # Cold powers at the upper endpoint s=1/10 dominate x^(1/4).
+    depth = Fraction(1, 40)
+    require(Fraction(1, 2) - depth > Fraction(1, 4))
+    require((1 - Fraction(1, 10)) / 2 - 2 * depth > Fraction(1, 4))
+    # Exercise dyadic rounding, including an empty list, and every possible
+    # good/bad record on these lists. No probabilities are sampled.
+    for size, b0 in product((1, 2, 7, 16, 63, 128, 257), (2, 3, 8)):
+        radii = []
+        b = b0
+        while b * b <= size * size:
+            radii.append(b)
+            b *= 2
+        if not radii:
+            require(b0 > size)
+            continue
+        require(size < 2 * radii[-1] <= 2 * size)
+        for b in radii:
+            K = size // (32 * b)
+            if K:
+                require(size <= 64 * b * K)
+            for k in range(1, K + 1):
+                outer = 16 * (1 << (k.bit_length() - 1)) * b
+                require(outer in radii and 8*k*b <= outer <= 16*k*b <= size // 2)
+        for good in product((False, True), repeat=len(radii)):
+            hits = [b for b, ok in zip(radii, good) if ok]
+            stop = max(hits, default=0)
+            for a in range(size + 1):
+                wanted = 2 * a + 2
+                threshold = next((b for b in radii if b >= wanted), None)
+                if threshold is None:
+                    require(4 * (a + 1) > size)
+                else:
+                    require(threshold <= max(b0, 4 * a + 4))
+                    require((stop < threshold) == all(b < wanted for b in hits))
+
+
+def ising_check(model):
+    """Compare the bond calculation with transfer in the original Ising spins."""
+    ratio = (model.s(1.5) / model.s(0.5)).real
+    near(math.sin(3 * pi / 8) / math.sin(pi / 8), 1 + math.sqrt(2))
+    require(ratio > 1 + math.sqrt(2))
+    for a, b, c, d in ((1, 2, 2, 1), (2, 1, 1, 2), (3, 2, 2, 3), (2, 3, 3, 2)):
+        near(model.W(0.5, a, b, c, d) / model.W(0.5, a, b, 4 - c, 4 - d), ratio)
+    beta = math.log(ratio) / 2
+    dual = math.atanh(math.exp(-2 * beta))
+    c, s = math.cosh(beta), math.sinh(beta)
+    d, l = math.cosh(2 * dual), math.sinh(2 * dual)
+    gamma = 2 * (beta - dual)
+    near(2 * c * s * l, 1)
+    require(gamma > 0 and (d - 1) * c**2 < 0.5)
+    require(c * s * (d - 1) < l * (c**2 + s**2) / 2)
+    for n in (1, 2, 3):
+        h = n + 1
+        N = 2 * h
+        B, E = eye(2 * N), eye(2 * N)
+        for i in range(N):
+            B[i][i] = B[N + i][N + i] = c
+            B[i][N + i] = B[N + i][i] = s
+            if i + 1 < N:
+                E[i + 1][i + 1] = E[N + i][N + i] = d
+                E[i + 1][N + i] = E[N + i][i + 1] = -l
+        M = mm(B, mm(E, B))
+        K, D = [row[:N] for row in M[:N]], [row[N:] for row in M[:N]]
+        matcheck(mm(D, transpose(D)), lin(1, mm(K, K), -1, eye(N)))
+        for i, j in product(range(N), repeat=2):
+            edge = c**2 * (i == 0) + s**2 * (i == N - 1)
+            diag = math.cosh(gamma) + 1 - (d - 1) * edge
+            near(K[i][j], diag * (i == j) - (abs(i - j) == 1) / 2)
+            diag = c * s * (2 * d - (d - 1) * (i in (0, N - 1)))
+            off = c**2 * (i == j + 1) + s**2 * (j == i + 1)
+            near(D[i][j], diag * (i == j) - l * off)
+        power = eye(2 * N)
+        for _ in range(h):
+            power = mm(power, M)
+
+        def columns(mixed):
+            # Index a column by the set of disagreeing vertical bonds.
+            spins = {}
+            for row in product((-1, 1), repeat=N - 1):
+                w = (-1,) + row + (1 if mixed else -1,)
+                key = sum(1 << i for i in range(N) if w[i] != w[i + 1])
+                spins[key] = row
+            require((1 << h if mixed else 0) in spins)
+
+            def half(key):
+                return 0.5 * (N - 2 * bin(key).count("1"))
+
+            def transfer(i, j):
+                bonds = sum(a * b for a, b in zip(spins[i], spins[j]))
+                return math.exp(beta * (half(i) + half(j) + bonds))
+
+            T = [[transfer(i, j) for j in spins] for i in spins]
+            # Propagate all possible single-reversal end columns at once.
+            ends = [1 << i for i in range(N)] if mixed else [0]
+            v = [[int(i == end) for end in ends] for i in spins]
+            for _ in range(h):
+                v = mm(T, v)
+            return spins, v
+
+        even, minus = columns(False)
+        odd, walls = columns(True)
+        # Verify A_j T^h o = T^h A((K_h + D_h^T)e_j) o for every j.
+        change = [[power[i][j] + power[j][N + i] for j in range(N)] for i in range(N)]
+        expected = dict(zip(even, (row[0] for row in minus)))
+        scale = max(expected.values())
+        for i, row in zip(odd, mm(walls, change)):
+            sign = 1
+            for j, val in enumerate(row):
+                near(val / scale, sign * expected[i ^ (1 << j)] / scale)
+                if i & (1 << j):
+                    sign *= -1
+        # Zero-based bond h joins coordinates 0 and 1.
+        require(odd[1 << h] == (-1,) * h + (1,) * (h - 1))
+        diff = sum(
+            (row[n + 1] - row[n - 1]) * v[h]**2 for row, v in zip(odd.values(), walls)
+        )
+        require(diff > 0, (model.p, n, "Ising spin difference"))
+
+
 def main():
     stripcheck()
+    scale_check()
+    matching_check()
+    print("PASS exact matching products, ordered minors and two-height inequalities")
+    for p in (0.011, 0.25):
+        ising_check(Model(4, p))
+    print("PASS Ising bonds, column transfer and propagated reversal")
     for b, c in ((1, 2), (2, 1)):
         for m in (0, 2, 12, 26):
             require(hist(3, b, c, m, 351) == Counter({(b, 0): 1}))
@@ -677,6 +892,7 @@ def main():
     print("PASS 3 forced checkerboard paths")
     for r in (4, 5, 6, 7):
         M = Model(r, 0.011)
+        correlation_check(M)
         M.local()
         M.folded()
         print(
